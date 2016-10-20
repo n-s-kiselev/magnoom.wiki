@@ -1,7 +1,7 @@
 #Welcome to the Magnoom wiki!
 
 Contents
---------
+
 1. [Introduction](#Introduction)
 2. [Graphic User Interfaces](#GUI)
 
