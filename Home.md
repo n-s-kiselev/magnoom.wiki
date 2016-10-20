@@ -12,4 +12,26 @@ The main aim of the project is to make the work with Atomistic Spin Dynamics mor
 ##Graphic User Interfaces <a name="GUI"></a>
 
 Figure below illustrate the Magnoom window with main elements of interface:
+  1. Information bar (use F12-key to show/hide information bar)
+    * R/S - current status: On (calculation is ***R***unning) or Off (calculation is ***S***uspended)
+    * Rec. - ***Rec***ording the data during the simulations into output file: On/Off
+    * ACF - time dependent external ***AC*** ***F***ield: On/Off 
+    * NOS - ***N***umber ***O***f ***S***pins
+    * FPS - ***F***rame ***P***er ***S***econd  
+    * ITR - current ***It***e***r***ation
+    * IPS - ***I***teration ***P***er ***S***econd
+    * Etot- total energy in arbitrary units of coupling constants 
+    * e - energy density per spin e = Etot/NOS 
+    * e0 - energy density per spin of ferromagnetic collinear state
+    * e-e0 - energy density per spin with respect to the energy of ferromagnetic state
+    * Mx, My, Mz are corresponding components of total sum of all spin
+    * mx, my, mz are averaged value of spin per lattice site Mx/NOS, My/NOS, Mz/NOS 
+  2. Help bur (use F1-key to show/hide view bar)
+
+    It contains short description of all elements and shortcut keys
+  3. View menu (use F2-key to show/hide view menu)
+  4. Parameters&Controls menu (use F3-key to show/hide view menu)
+  5. Initial state menu (use F4-key to show/hide view menu)
+  6. AC Field control (use F5-key to show/hide AC field menu)
+
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/GUI.png)
