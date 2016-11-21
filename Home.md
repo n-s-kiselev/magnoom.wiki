@@ -45,3 +45,6 @@ Here the nearest neighbour approximation is used.
 The model Hamiltonian contains only exchange energy term, Dzyaloshinskii-Moriya term, magnetocrystalline anisotropy and external magnetic field.
 Simulations are done on OS-Ubuntu 16.04/Intel Core i5/16GB RAM/Nvidia GTX690-4GB RAM.
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Magnoom1.png)
+
+The figure below illustrates the conceptual scheme of threads synchronization implemented in the code with the use of semaphores from [POSIX Threads](https://en.wikipedia.org/wiki/POSIX_Threads).
+![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Semaphore.png)
