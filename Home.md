@@ -73,10 +73,11 @@ The model Hamiltonian contains only exchange energy term, Dzyaloshinskii-Moriya 
 Simulations are done on OS-Ubuntu 16.04/Intel Core i5/16GB RAM/Nvidia GTX690-4GB RAM.
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Magnoom1.png)
 
-The figure below illustrates an inter-thread synchronization scheme implemented in the code with the use of [POSIX Threads](https://en.wikipedia.org/wiki/POSIX_Threads) and [semaphores](https://en.wikipedia.org/wiki/Synchronization_(computer_science)#Semaphores).
+The figure below illustrates an inter-thread synchronisation scheme implemented in the code with the use of [POSIX Threads](https://en.wikipedia.org/wiki/POSIX_Threads) and [semaphores](https://en.wikipedia.org/wiki/Synchronization_(computer_science)#Semaphores).
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Semaphore.png)
 
-##TODO list :blue_book:
+##TODO list (not in priority order):
 - [x] Reading from OVF-file binary and text
-- [ ] Write into OVF-file (so far it is not clear how it should be done...)
+- [ ] Write to OVF-file
+- [ ] Reading/writing of config file
 - [ ] Iso-surface mode by use of [marching cube algorithm](https://en.wikipedia.org/wiki/Marching_cubes) 
