@@ -46,5 +46,5 @@ The model Hamiltonian contains only exchange energy term, Dzyaloshinskii-Moriya 
 Simulations are done on OS-Ubuntu 16.04/Intel Core i5/16GB RAM/Nvidia GTX690-4GB RAM.
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Magnoom1.png)
 
-The figure below illustrates the conceptual scheme of threads synchronization implemented in the code with the use of semaphores from [POSIX Threads](https://en.wikipedia.org/wiki/POSIX_Threads).
+The figure below illustrates the conceptual scheme of threads synchronization implemented in the code with the use of [POSIX Threads](https://en.wikipedia.org/wiki/POSIX_Threads) and [semaphores](https://en.wikipedia.org/wiki/Synchronization_(computer_science)#Semaphores).
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Semaphore.png)
