@@ -39,9 +39,9 @@ Figure below illustrate the Magnoom window with main elements of interface:
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/GUI.png)
 
 ##Simple performance test <a name="Test"></a>
-The figure below shows the results of simple performance test of Magnoom.
+The figure below shows the results of simple performance test for Magnoom.
 The iterations per second in the SIB solver of LLG equation are estimated for simulations done on a simple cubic lattice with N sites along each of three directions. 
-Here the nearest neighbour approximation is assumed.
-The model Hamoltonian contains only exchange energy term, Dzyaloshinskii-Moriya term, magnetocristaline anisotropy and external magnetic field.
+Here the nearest neighbour approximation is used.
+The model Hamiltonian contains only exchange energy term, Dzyaloshinskii-Moriya term, magnetocrystalline anisotropy and external magnetic field.
 Simulations are done on OS-Ubuntu 16.04/Intel Core i5/16GB RAM/Nvidia GTX690-4GB RAM.
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Magnoom1.png)
