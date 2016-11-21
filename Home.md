@@ -4,6 +4,7 @@ Contents
 
 1. [Introduction](#Introduction)
 2. [Graphic User Interfaces](#GUI)
+3. [Simple performance test](#Test)
 
 ##Introduction <a name="Introduction"></a>
 
@@ -35,4 +36,12 @@ Figure below illustrate the Magnoom window with main elements of interface:
   6. Initial state menu (use F5-key to show/hide view menu)
   7. AC Field control (use F6-key to show/hide AC field menu)
 
+![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/GUI.png)
+
+##Simple performance test <a name="Test"></a>
+The figure below shows the results of simple performance test of Magnoom.
+The iterations per second in the SIB solver of LLG equation are estimated for simulations done on a simple cubic lattice with N sites along each of three directions. 
+Here the nearest neighbour approximation is assumed.
+The model Hamoltonian contains only exchange energy term, Dzyaloshinskii-Moriya term, magnetocristaline anisotropy and external magnetic field.
+Simulations are done on OS-Ubuntu 16.04/Intel Core i5/16GB RAM/Nvidia GTX690-4GB RAM.
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/GUI.png)
