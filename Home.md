@@ -62,6 +62,7 @@ Keys   | Description
 `p` or `P` | switch between orthogonal and perspective view 
 `q`,`w`,`e`,`a`,`s`,`d`| rotation about *x*, *y* and *z* axises by 1 degree 
 `r` or `R` | On/Off recording to the output file (default Off)
+`I` | insert the last chosen initial state
  
 ####:bulb: <a name=Note1></a> These shortcuts do not work in filter mode.
 
