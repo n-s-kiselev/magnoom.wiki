@@ -38,8 +38,32 @@ Figure below illustrate the Magnoom window with main elements of interface:
 
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/GUI.png)
 ##Keyboard shortcuts <a name="Shortcuts"></a>
-
-`Esc` -- exit the program
+Keys   | Description
+------ | -----------
+`Esc`  | exit the program  
+`Space`| start/stop the simulation run  
+`F1`   | menu: help  
+`F2`   | menu: visualisation  
+`F3`   | menu: slicing and filters  
+`F4`   | menu: parameters of LLG equation and Hamiltonian  
+`F5`   | menu: initial states and reading/writing files   
+`F6`   | menu: time dependent applied field  
+`v`    | sequential switch between vector types: box, arrow, cone, cane (a line with a point), point  
+`V`    | as `v` but in revers order
+`/`    | sequential switch between slicing modes: parallel a-axis, c-axis, b-axis, filter mode (iso-surfaces)
+`?`    | as `/` but in revers order
+`.`    | add one more layer to a slicing on the top [:bulb:](####Note1) 
+`,`    | remove the most top layer from a slicing [:bulb:](####Note1)
+`<`    | add one more layer to a slicing in the bottom [:bulb:](####Note1)  
+`>`    | remove the most bottom layer from a slicing [:bulb:](####Note1)
+`x` or `X` | standard view (the *x*-axis pointing to the viewer) 
+`y` or `Y` | standard view (the *y*-axis pointing to the viewer)  
+`z` or `Z` | standard view (the *z*-axis pointing to the viewer)
+`p` or `P` | switch between orthogonal and perspective view 
+`q`,`w`,`e`,`a`,`s`,`d`| rotation about *x*, *y* and *z* axises by 1 degree 
+`r` or `R` | On/Off recording to the output file (default Off)
+ 
+####:bulb: <a name=Note1></a> These shortcuts do not work in filter mode.
 
 ##Simple performance test <a name="Test"></a>
 The figure below shows the results of simple performance test for Magnoom.
@@ -51,3 +75,8 @@ Simulations are done on OS-Ubuntu 16.04/Intel Core i5/16GB RAM/Nvidia GTX690-4GB
 
 The figure below illustrates an inter-thread synchronization scheme implemented in the code with the use of [POSIX Threads](https://en.wikipedia.org/wiki/POSIX_Threads) and [semaphores](https://en.wikipedia.org/wiki/Synchronization_(computer_science)#Semaphores).
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Semaphore.png)
+
+##TODO list :blue_book:
+- [x] Reading from OVF-file binary and text
+- [ ] Write into OVF-file (so far it is not clear how it should be done...)
+- [ ] Iso-surface mode by use of [marching cube algorithm](https://en.wikipedia.org/wiki/Marching_cubes) 
