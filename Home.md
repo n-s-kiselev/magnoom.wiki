@@ -44,4 +44,4 @@ The iterations per second in the SIB solver of LLG equation are estimated for si
 Here the nearest neighbour approximation is assumed.
 The model Hamoltonian contains only exchange energy term, Dzyaloshinskii-Moriya term, magnetocristaline anisotropy and external magnetic field.
 Simulations are done on OS-Ubuntu 16.04/Intel Core i5/16GB RAM/Nvidia GTX690-4GB RAM.
-![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/GUI.png)
+![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Magnoom1.png)
