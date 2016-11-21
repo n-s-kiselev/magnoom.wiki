@@ -4,14 +4,14 @@ Contents
 
 1. [Introduction](#Introduction)
 2. [Graphic User Interfaces](#GUI)
-3. [Simple performance test](#Test)
+3. [Keyboard shortcuts](#Shortcuts)
+4. [Simple performance test](#Test)
 
 ##Introduction <a name="Introduction"></a>
 
 The main aim of the project is to make the work with Atomistic Spin Dynamics more user-friendly by allowing both in real-time visualisation and control of parameters of the model.  
 
 ##Graphic User Interfaces <a name="GUI"></a>
-
 Figure below illustrate the Magnoom window with main elements of interface:
   1. Information bar (use F12-key to show/hide information bar)
     * R/S - current status: On (calculation is ***R***unning) or Off (calculation is ***S***uspended)
@@ -37,6 +37,9 @@ Figure below illustrate the Magnoom window with main elements of interface:
   7. AC Field control (use F6-key to show/hide AC field menu)
 
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/GUI.png)
+##Keyboard shortcuts <a name="Shortcuts"></a>
+
+`Esc` -- exit the program
 
 ##Simple performance test <a name="Test"></a>
 The figure below shows the results of simple performance test for Magnoom.
