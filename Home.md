@@ -60,7 +60,8 @@ Keys   | Description
 `y` or `Y` | standard view (the *y*-axis pointing to the viewer)  
 `z` or `Z` | standard view (the *z*-axis pointing to the viewer)
 `p` or `P` | switch between orthogonal and perspective view 
-`q`,`w`,`e`,`a`,`s`,`d`| rotation about *x*, *y* and *z* axises by 1 degree 
+`w`,`s`| zoom in / zoom out 
+`q`,`e`,`a`,`d`| rotation about *x* and *z* axises
 `I` | insert the last chosen initial state
  
 ####:bulb: <a name=Note1></a> These shortcuts do not work in filter mode.
