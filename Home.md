@@ -41,7 +41,7 @@ Figure below illustrate the Magnoom window with main elements of interface:
 Keys   | Description
 ------ | -----------
 `Esc`  | exit the program  
-`Space`| start/stop the simulation run  
+`r`| start/stop the simulation run  
 `F1`   | menu: help  
 `F2`   | menu: visualisation  
 `F3`   | menu: slicing and filters  
@@ -61,7 +61,6 @@ Keys   | Description
 `z` or `Z` | standard view (the *z*-axis pointing to the viewer)
 `p` or `P` | switch between orthogonal and perspective view 
 `q`,`w`,`e`,`a`,`s`,`d`| rotation about *x*, *y* and *z* axises by 1 degree 
-`r` or `R` | On/Off recording to the output file (default Off)
 `I` | insert the last chosen initial state
  
 ####:bulb: <a name=Note1></a> These shortcuts do not work in filter mode.
