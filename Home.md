@@ -1,4 +1,4 @@
-#Welcome to the Magnoom wiki!
+# Welcome to the Magnoom wiki!
 
 Contents
 
@@ -7,11 +7,11 @@ Contents
 3. [Keyboard shortcuts](#Shortcuts)
 4. [Simple performance test](#Test)
 
-##Introduction <a name="Introduction"></a>
+## Introduction <a name="Introduction"></a>
 
 The main aim of the project is to make the work with Atomistic Spin Dynamics more user-friendly by allowing both in real-time visualisation and control of parameters of the model.  
 
-##Graphic User Interfaces <a name="GUI"></a>
+## Graphic User Interfaces <a name="GUI"></a>
 Figure below illustrate the Magnoom window with main elements of interface:
   1. Information bar (use F12-key to show/hide information bar)
     * R/S - current status: On (calculation is ***R***unning) or Off (calculation is ***S***uspended)
@@ -37,7 +37,7 @@ Figure below illustrate the Magnoom window with main elements of interface:
   7. AC Field control (use F6-key to show/hide AC field menu)
 
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/GUI.png)
-##Keyboard shortcuts <a name="Shortcuts"></a>
+## Keyboard shortcuts <a name="Shortcuts"></a>
 Keys   | Description
 ------ | -----------
 `Esc`  | exit the program  
@@ -64,7 +64,7 @@ Keys   | Description
 `q`,`e`,`a`,`d`| rotation about *x* and *z* axises
 `I` | insert the last chosen initial state
  
-####:bulb: <a name=Note1></a> These shortcuts do not work in filter mode.
+#### :bulb: <a name=Note1></a> These shortcuts do not work in filter mode.
 
 ##Simple performance test <a name="Test"></a>
 The figure below shows the results of simple performance test for Magnoom.
@@ -77,7 +77,10 @@ Simulations are done on OS-Ubuntu 16.04/Intel Core i5/16GB RAM/Nvidia GTX690-4GB
 The figure below illustrates an inter-thread synchronisation scheme implemented in the code with the use of [POSIX Threads](https://en.wikipedia.org/wiki/POSIX_Threads) and [semaphores](https://en.wikipedia.org/wiki/Synchronization_(computer_science)#Semaphores).
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/Semaphore.png)
 
-##TODO list (not in priority order):
+## TODO list (not in priority order):
+- [ ] implement Monte Carlo simulation
+- [ ] implement Geodesic Nudged Elastic Band method
+- [ ] Landau–Lifshitz–Gilbert–Slonczewski equation
 - [x] Reading from OVF-file binary and text
 - [ ] Write to OVF-file
 - [x] Save slices to CSV file
