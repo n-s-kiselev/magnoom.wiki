@@ -37,10 +37,9 @@ Figure below illustrate the Magnoom window with main elements of interface:
 
     It contains short description of all elements and shortcut keys
   3. View menu (use F2-key to show/hide view menu)
-  4. Slicing menu (use F2-key to show/hide slicing menu)
-  5. Parameters&Controls menu (use F4-key to show/hide view menu)
-  6. Initial state menu (use F5-key to show/hide view menu)
-  7. AC Field control (use F6-key to show/hide AC field menu)
+  4. Parameters&Controls menu (use F3-key to show/hide view menu)
+  5. Initial state menu (use F4-key to show/hide view menu)
+  6. AC Field control (use F5-key to show/hide AC field menu)
 
 ![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/GUI.png)
 ## Keyboard shortcuts <a name="Shortcuts"></a>
