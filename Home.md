@@ -49,10 +49,9 @@ Keys   | Description
 `r`| start/stop the simulation run  
 `F1`   | menu: help  
 `F2`   | menu: visualisation  
-`F3`   | menu: slicing and filters  
-`F4`   | menu: parameters of LLG equation and Hamiltonian  
-`F5`   | menu: initial states and reading/writing files   
-`F6`   | menu: time dependent applied field  
+`F3`   | menu: parameters of LLG equation and Hamiltonian  
+`F4`   | menu: initial states and reading/writing files   
+`F5`   | menu: time dependent applied field  
 `v`    | sequential switch between vector types: box, arrow, cone, cane (a line with a point), point  
 `V`    | as `v` but in revers order
 `/`    | sequential switch between slicing modes: parallel a-axis, c-axis, b-axis, filter mode (iso-surfaces)
