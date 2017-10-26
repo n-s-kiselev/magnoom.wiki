@@ -1,4 +1,4 @@
-![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/TitleVideo.png)
+![](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/TitleVideo.gif)
 # Welcome to the Magnoom wiki!
 
 Contents
