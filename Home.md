@@ -1,3 +1,4 @@
+![Alt text](https://github.com/n-s-kiselev/magnoom/blob/master/MagnoomWiki/TitleVideo.png)
 # Welcome to the Magnoom wiki!
 
 Contents
