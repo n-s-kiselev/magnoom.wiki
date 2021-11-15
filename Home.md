@@ -90,9 +90,9 @@ The figure below illustrates an inter-thread synchronisation scheme implemented 
 - [ ] implement Geodesic Nudged Elastic Band method
 - [ ] Landau–Lifshitz–Gilbert–Slonczewski equation
 - [x] Reading from OVF-file binary and text
-- [ ] Write to OVF-file
+- [x] Write to OVF-file
 - [x] Save slices to CSV file
 - [x] Save vector field averaged over one of the dimensions
 - [x] Save slices averaged over one of the dimensions  
-- [ ] Reading/writing of config file
+- [x] Reading/writing of config file
 - [ ] Iso-surface mode by use of [marching cube algorithm](https://en.wikipedia.org/wiki/Marching_cubes) 
