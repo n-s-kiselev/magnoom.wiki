@@ -47,7 +47,7 @@ Figure below illustrate the Magnoom window with main elements of interface:
 Keys   | Description
 ------ | -----------
 `Esc`  | exit the program  
-`r`| start/stop the simulation run  
+`SPACE`| start/stop the simulation run  
 `F1`   | menu: help  
 `F2`   | menu: visualisation  
 `F3`   | menu: parameters of LLG equation and Hamiltonian  
