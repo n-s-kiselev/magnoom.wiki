@@ -174,7 +174,7 @@ config parsing), `anisotropy.c` (anisotropy tensors and quaternions),
 | Non-adiabaticity `Xi`, Zhang&ndash;Li current `Curr_u` | `magnoom.c` ~lines 295&ndash;296; GUI `visualization.c` ~lines 2427&ndash;2428 |
 | Boundary conditions `Boundary[3]` (config `BCa:`&ndash;`BCc:`) | `magnoom.c` ~lines 201, 1319; GUI `visualization.c` ~lines 2408&ndash;2410; parsing ~lines 2170&ndash;2172 |
 
-##Simple performance test <a name="Test"></a>
+## Simple performance test <a name="Test"></a>
 The figure below shows the results of simple performance test for Magnoom.
 The iterations per second in the SIB solver of LLG equation are estimated for simulations done on a simple cubic lattice with N sites along each of three directions. 
 Here the nearest neighbour approximation is used.
@@ -189,5 +189,11 @@ The figure below illustrates an inter-thread synchronisation scheme implemented 
 - [ ] implement Monte Carlo simulation
 - [ ] implement Geodesic Nudged Elastic Band method
 - [ ] Landau–Lifshitz–Gilbert–Slonczewski equation
+- [x] Reading from OVF-file binary and text
+- [x] Write to OVF-file
+- [x] Save slices to CSV file
+- [x] Save vector field averaged over one of the dimensions
+- [x] Save slices averaged over one of the dimensions  
+- [x] Reading/writing of config file
 - [ ] Dipole–dipole interaction
 - [ ] Iso-surface mode by use of [marching cube algorithm](https://en.wikipedia.org/wiki/Marching_cubes) 
