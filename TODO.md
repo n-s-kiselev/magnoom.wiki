@@ -9,5 +9,6 @@
 - [x] Save vector field averaged over one of the dimensions
 - [x] Save slices averaged over one of the dimensions  
 - [x] Reading/writing of config file
+- [x] Zhang-Li adiabatic/non-adiabatic spin-transfer torque
 - [ ] Dipole–dipole interaction
 - [ ] Iso-surface mode by use of [marching cube algorithm](https://en.wikipedia.org/wiki/Marching_cubes)
