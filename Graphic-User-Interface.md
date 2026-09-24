@@ -25,8 +25,21 @@ Figure below illustrate the Magnoom window with main elements of interface:
 
     It contains short description of all elements and shortcut keys
   3. View menu (use F2-key to show/hide view menu)
+
+    * The `Slices` group controls the a-normal, b-normal, and c-normal
+      slices independently. Each slice has a show/hide control and a one-based
+      layer control. The c-normal slice is shown at startup.
+    * The `Filters` group controls spin filters 1, 2, and 3 independently, so
+      filters and any number of slices can be displayed together. Filters are
+      hidden at startup. Grid-filter bounds restrict filter-derived selections
+      only; they do not hide an explicitly enabled slice.
+    * Use `Ctrl+1` through `Ctrl+3` to show or hide the three slices, and
+      `Ctrl+4` through `Ctrl+6` to show or hide spin filters 1 through 3.
   4. Parameters&Controls menu (use F3-key to show/hide view menu)
-  5. Initial state menu (use F4-key to show/hide view menu)
+  5. Initial state menu (use F4-key to show/hide view menu). Its `Save slice`
+     option exports the selected `Export plane` and its current layer for CSV
+     and PNG output. This export selection is independent of visible slices
+     and filters.
 6. AC Field control (use F5-key to show/hide AC field menu)
 7. Anisotropy menu (use F6-key to show/hide anisotropy bar)
 

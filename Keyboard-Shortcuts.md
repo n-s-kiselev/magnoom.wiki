@@ -12,12 +12,12 @@ Keys   | Description
 `F6`   | menu: tensor anisotropy (K2/K4 tensors and rotation)  
 `v`    | sequential switch between vector types: box, arrow, cone, cane (a line with a point), point  
 `V`    | as `v` but in revers order
-`/`    | sequential switch between slicing modes: parallel a-axis, c-axis, b-axis, filter mode (iso-surfaces)
-`?`    | as `/` but in revers order
-`.`    | add one more layer to a slicing on the top [:bulb:](####Note1) 
-`,`    | remove the most top layer from a slicing [:bulb:](####Note1)
-`<`    | add one more layer to a slicing in the bottom [:bulb:](####Note1)  
-`>`    | remove the most bottom layer from a slicing [:bulb:](####Note1)
+`Ctrl+1` | show/hide the a-normal slice
+`Ctrl+2` | show/hide the b-normal slice
+`Ctrl+3` | show/hide the c-normal slice
+`Ctrl+4` | show/hide spin filter 1
+`Ctrl+5` | show/hide spin filter 2
+`Ctrl+6` | show/hide spin filter 3
 `x` or `X` | standard view (the *x*-axis pointing to the viewer) 
 `y` or `Y` | standard view (the *y*-axis pointing to the viewer)  
 `z` or `Z` | standard view (the *z*-axis pointing to the viewer)
@@ -28,5 +28,7 @@ Keys   | Description
 `q`,`e`| rotation about *z* axises
 `I` | insert the last chosen initial state
 `f` | On/Off AC field
- 
-#### :bulb: <a name=Note1></a> These shortcuts do not work in filter mode.
+
+The three slices and three spin filters are independent overlays. Any enabled
+combination is drawn simultaneously; spins that lie in more than one selected
+overlay are emitted once.
