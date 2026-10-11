@@ -18,6 +18,8 @@ Keys   | Description
 `Ctrl+4` | show/hide spin filter 1
 `Ctrl+5` | show/hide spin filter 2
 `Ctrl+6` | show/hide spin filter 3
+`Ctrl+`` ` `` | cycle the selected slice: a-normal, b-normal, c-normal, none (the selected slice is marked by red corners)
+`Up` / `Down` | move the selected slice one layer (no effect when none is selected)
 `x` or `X` | standard view (the *x*-axis pointing to the viewer) 
 `y` or `Y` | standard view (the *y*-axis pointing to the viewer)  
 `z` or `Z` | standard view (the *z*-axis pointing to the viewer)

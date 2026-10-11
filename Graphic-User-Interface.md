@@ -35,6 +35,9 @@ Figure below illustrate the Magnoom window with main elements of interface:
       only; they do not hide an explicitly enabled slice.
     * Use `Ctrl+1` through `Ctrl+3` to show or hide the three slices, and
       `Ctrl+4` through `Ctrl+6` to show or hide spin filters 1 through 3.
+    * The `Selected slice` control in the `Slices` group, or `Ctrl+`` ` ``, chooses
+      the slice that `Up` and `Down` move: a, b, c, or none. The selected slice
+      is marked by four red L-shaped corners and can be moved while hidden.
   4. Parameters&Controls menu (use F3-key to show/hide view menu)
   5. Initial state menu (use F4-key to show/hide view menu). Its `Save slice`
      option exports the selected `Export plane` and its current layer for CSV
