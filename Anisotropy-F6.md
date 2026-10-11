@@ -99,8 +99,12 @@ available:
 * **Individual** &ndash; an atom selector chooses the basis atom whose tensor is
   edited; each atom keeps its own tensor.
 
-The **copy** button copies atom 0's local `K2`/`K4` tensors to every atom while
-preserving each atom's rotation quaternion.
+The **Copy atom 0 to all** button copies atom 0's local `K2`/`K4` tensors to
+every atom while preserving each atom's rotation quaternion.
+
+The **Anisotropy map to file** button samples the anisotropy energy over all
+directions (theta, phi) and writes a CSV file and legacy VTK surfaces (`En`
+and the inverse `1-En`) for every atom and for the total.
 
 ### Rotation
 

@@ -1,7 +1,9 @@
 # Configuration file
 
-`magnoom.cfg` (repo root, next to the built executable) configures Magnoom at
-startup. It uses plain `key = value` lines; `#` starts a comment that runs to
+`magnoom.cfg` configures Magnoom at startup. It is opened from the current
+working directory, not from the directory of the executable, so start Magnoom
+from the folder that holds the file (normally the repository root). It uses
+plain `key = value` lines; `#` starts a comment that runs to
 the end of the line, blank lines are ignored, and whitespace around keys,
 `=`, and values is ignored. Unknown keys and malformed or out-of-range values
 are rejected with a `magnoom.cfg:<line>: ...` error and the program exits — a
@@ -14,8 +16,9 @@ their default. The old `# begin magnoom config` / `# key: value` syntax
 starting with the old header produces a clear error telling you to convert
 it.
 
-`magnoom.cfg.example` (repo root) is a reference listing of every key
-`readConfigFile()` understands — lattice vectors, cell counts, shell count,
+`magnoom.cfg.example` (repo root) is a reference listing of the keys
+`readConfigFile()` understands (except `ImageRecording`, described below) —
+lattice vectors, cell counts, shell count,
 boundary conditions, the default atom position, and the full set of per-atom
 anisotropy keys — each set to the same value `magnoom_ctx_init()` already
 uses, so loading it changes nothing. Copy it to `magnoom.cfg` and edit the
@@ -45,6 +48,12 @@ BCa = 1
 BCb = 1
 BCc = 0
 ```
+
+**Mode recording memory.** `ImageRecording = 1` enables the phase-resolved
+dynamical-mode recording of the F5 `BextAC` bar: the snapshot buffers are
+allocated at startup and the `Mode recording`, `Num Mode Average`, and
+`Phase count` controls appear in that bar. The default `ImageRecording = 0`
+saves that memory and leaves the controls out. Only `0` and `1` are accepted.
 
 **Atom positions.** The crystal basis (the atoms inside one unit cell,
 `magnoom_ctx_set_block()`'s target) is configured with `Atom<N>x`/`Atom<N>y`/

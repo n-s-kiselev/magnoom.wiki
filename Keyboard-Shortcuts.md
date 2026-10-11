@@ -10,8 +10,13 @@ Keys   | Description
 `F4`   | menu: initial states and reading/writing files   
 `F5`   | menu: time dependent applied field  
 `F6`   | menu: tensor anisotropy (K2/K4 tensors and rotation)  
-`v`    | sequential switch between vector types: box, arrow, cone, cane (a line with a point), point  
-`V`    | as `v` but in revers order
+`i`    | show/hide the information bar
+`b`    | show/hide the simulation box
+`o`    | show/hide the basis (coordinate axes at the origin)
+`l`    | cycle lighting: off, fixed, adaptive (see [Visualization lighting](Visualization-Lighting))
+`v`    | sequential switch between vector types: arrow, cone, cane (a line with a point), point, box  
+`V`    | as `v` but in reverse order
+`+`,`-`| scale the vectors up / down (the same keys are also bound to the Bext DC arrow scale)
 `Ctrl+1` | show/hide the a-normal slice
 `Ctrl+2` | show/hide the b-normal slice
 `Ctrl+3` | show/hide the c-normal slice
@@ -23,14 +28,23 @@ Keys   | Description
 `x` or `X` | standard view (the *x*-axis pointing to the viewer) 
 `y` or `Y` | standard view (the *y*-axis pointing to the viewer)  
 `z` or `Z` | standard view (the *z*-axis pointing to the viewer)
-`p` or `P` | switch between orthogonal and perspective view 
-`t`,`g`| zoom in / zoom out
-`w`,`s`| rotation about *x* axises
-`a`,`d`| rotation about *y* axises
-`q`,`e`| rotation about *z* axises
+`p`    | switch between orthogonal and perspective view 
+`t`,`g`| zoom out / zoom in
+`w`,`s`| rotation about *x* axis
+`a`,`d`| rotation about *y* axis
+`q`,`e`| rotation about *z* axis
 `I` | insert the last chosen initial state
 `f` | On/Off AC field
 
 The three slices and three spin filters are independent overlays. Any enabled
 combination is drawn simultaneously; spins that lie in more than one selected
 overlay are emitted once.
+
+## Mouse
+
+Action | Description
+------ | -----------
+left drag   | rotate the view
+right drag  | move the view sideways
+middle drag | zoom
+wheel       | zoom; hold `Shift` for ten times larger steps
