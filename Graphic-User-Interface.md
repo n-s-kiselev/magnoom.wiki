@@ -1,7 +1,7 @@
 # Graphic User Interface
 
 Figure below illustrate the Magnoom window with main elements of interface:
-  1. Information bar (use F12-key to show/hide information bar)
+  1. Information bar (use i-key to show/hide information bar)
     * Run/Stop - current status of calculations
     * RECCORD - Recording the data during the simulations into output file "table.csv"
     * AC field - time dependent external field
