@@ -23,11 +23,11 @@ Keys   | Description
 `Ctrl+4` | show/hide spin filter 1
 `Ctrl+5` | show/hide spin filter 2
 `Ctrl+6` | show/hide spin filter 3
-`Ctrl+`` ` `` | cycle the selected slice: a-normal, b-normal, c-normal, none (the selected slice is marked by red corners)
+`Tab`  | cycle the selected slice: a-normal, b-normal, c-normal, none (the selected slice is marked by red corners)
 `Up` / `Down` | move the selected slice one layer (no effect when none is selected)
-`x` or `X` | standard view (the *x*-axis pointing to the viewer) 
-`y` or `Y` | standard view (the *y*-axis pointing to the viewer)  
-`z` or `Z` | standard view (the *z*-axis pointing to the viewer)
+`x`    | standard view (the *x*-axis pointing to the viewer) 
+`y`    | standard view (the *y*-axis pointing to the viewer)  
+`z`    | standard view (the *z*-axis pointing to the viewer)
 `p`    | switch between orthogonal and perspective view 
 `t`,`g`| zoom out / zoom in
 `w`,`s`| rotation about *x* axis
@@ -35,6 +35,9 @@ Keys   | Description
 `q`,`e`| rotation about *z* axis
 `I` | insert the last chosen initial state
 `f` | On/Off AC field
+
+The view keys `x`, `y` and `z` act only when Shift, Ctrl and Alt are all
+released, so the modified combinations stay free for other bindings.
 
 The three slices and three spin filters are independent overlays. Any enabled
 combination is drawn simultaneously; spins that lie in more than one selected
