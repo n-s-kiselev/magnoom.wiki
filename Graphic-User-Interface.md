@@ -33,12 +33,36 @@ Figure below illustrate the Magnoom window with main elements of interface:
       filters and any number of slices can be displayed together. Filters are
       hidden at startup. Grid-filter bounds restrict filter-derived selections
       only; they do not hide an explicitly enabled slice.
+    * In the S3 model `colour by` chooses what the colour shows: the direction
+      of n as usual, |n|, or nu_4 (blue at 0, white at 0.5, red at 1). The arrow
+      length is |n| in any case.
     * Use `Ctrl+1` through `Ctrl+3` to show or hide the three slices, and
       `Ctrl+4` through `Ctrl+6` to show or hide spin filters 1 through 3.
     * The `Selected slice` control in the `Slices` group, or `Tab`, chooses
       the slice that `Up` and `Down` move: a, b, c, or none. The selected slice
       is marked by four red L-shaped corners and can be moved while hidden.
   4. Parameters&Controls menu (use F3-key to show/hide parameters menu)
+
+    * `Spin model` chooses between S2 (unit vectors) and S3 (the regularized
+      order parameter with a fourth component nu_4, see
+      [Configuration file](Configuration-File)). The switch is made between two
+      iterations, also while the simulation runs, and a dialog reports what it
+      did: that an S2-only integration scheme was replaced by SIB, that
+      Bloch-point cores cannot appear while epsilon = 0 (use the seed
+      buttons), that the temperature is ignored in S3, or, when going back to
+      S2, the energy before and after and the number of cores that had to be
+      given a direction. The way back is not reversible, because the length
+      of n is lost.
+    * The `S3 model` group is visible in the S3 model only and keeps its
+      values in the S2 model: `kappa`, `epsilon`, `GradShell`, the direction
+      of the Zhang&ndash;Li drift, the parameters of the two seeds and the
+      buttons `Seed nu_4 (uniform)` and `Seed nu_4 (localized)`. Changing
+      `GradShell` pauses the simulation while the gradient stencil is rebuilt.
+    * `Integration scheme`: the S3 model has SIB and RK4; the other schemes are
+      refused with a message.
+    * Changing a boundary condition in the S3 model pauses the simulation and
+      rebuilds the Zhang&ndash;Li gradient stencil; in the S2 model it only
+      sets the flag.
   5. Initial state menu (use F4-key to show/hide initial state menu). Its `Save slice`
      option exports the selected `Export plane` and its current layer for CSV
      and PNG output. This export selection is independent of visible slices

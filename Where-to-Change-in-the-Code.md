@@ -4,7 +4,9 @@ The table points to functions rather than line numbers, so it stays valid as
 the code moves. The main source files are `magnoom.c` (context, defaults,
 lattice, `main`), `visualization.c` (GUI bars, keyboard, rendering, and config
 parsing), `anisotropy.c` (anisotropy tensors and quaternions), `solvers.c`
-(LLG integration), and `lattice_geometry.c` (neighbor shells). All GUI bars are
+(LLG integration for the S2 and S3 models), `initial_states.c` (initial and
+S3 seed states), `math_utils.c`, and `lattice_geometry.c` (neighbor shells and
+the Zhang&ndash;Li gradient stencil). All GUI bars are
 built in `setupTweakBar()` in `visualization.c`; the physics parameters below
 live on its F3 `Parameters&Controls` bar. Config keys are read by
 `readConfigFile()` in `visualization.c`, using the scalar key table
@@ -21,8 +23,15 @@ live on its F3 `Parameters&Controls` bar. Config keys are read by
 | Biquadratic exchange `Bij[]` | default in `magnoom_ctx_init()`; GUI in `setupTweakBar()`; used in `solvers.c` |
 | DMI `Dij[]` | default in `magnoom_ctx_init()`; GUI in `setupTweakBar()`; used in `solvers.c` |
 | Anisotropy tensors `K2`/`K4` and rotation quaternion | `anisotropy.c` (operations and config application); F6 bar in `setupTweakBar()`; config `Atom<N>_K..`/`Atom<N>_Q.` parsing in `readConfigFile()` |
-| Integration scheme (HEUN/SIB/RK2/RK4/RELAX) | default in `magnoom_ctx_init()`; GUI in `setupTweakBar()`; dispatch in `CALC_THREAD()` in `solvers.c` |
+| Integration scheme (HEUN/SIB/RK2/RK4/RELAX) | default in `magnoom_ctx_init()`; GUI in `setupTweakBar()` (the callbacks refuse a scheme the spin model does not have); the solver for a model and scheme is looked up by `SelectSolver()` in `solvers.c` and called by `CALC_THREAD()`, which refuses to run when there is none |
+| Spin model S2/S3 (`model`, `model_request`, config `Model`) | enum `SpinModel` and the fields in `magnoom_ctx` (`magnoom.c`); the switch is requested by `magnoom_request_model()` and applied between two iterations by `magnoom_apply_model_switch()` (`SwitchToS3()`, `SwitchToS2()` with its D6 rule for cores) in `solvers.c`; the `Spin model` control and the `S3 model` group in `setupTweakBar()` |
+| S3 solvers (precession, damping, epsilon term, uniform current, Zhang&ndash;Li) | `LLG_S3_RK4()` and `LLG_S3_SIB()` in `solvers.c`, with `S3Torques`, `S3Rhs()`, `S3SibK()` and `Cayley4()`; the field and the energy with the fourth component are `GetEffectiveFieldNu()` and `GetTotalEnergy()` |
+| S3 parameters `Kappa`, `Epsilon` (config `Kappa`, `Epsilon`) | defaults in `magnoom_ctx_init()`; parsing via `CONFIG_SCALAR_FIELDS[]`; GUI in the `S3 model` group of `setupTweakBar()` |
+| Zhang&ndash;Li gradient (`GradShell`, `CurrDir`, config `GradShell`, `CurrDirX`&ndash;`CurrDirZ`) | stencil built by `magnoom_build_gradient_stencil()` in `lattice_geometry.c` (it must be rebuilt when `GradShell` or the boundary conditions change; the GUI callbacks do that); gradient in `S3ZhangLiGradient()` in `solvers.c`; the pseudo-inverse is `SymmetricPseudoInverse3()` in `math_utils.c` |
+| Seeding of nu_4 and import of S3 states | `SeedNu4Uniform()`, `SeedNu4Localized()` and `ReconstructNu4()` in `initial_states.c`; the buttons and `magnoom_finish_import()` in `visualization.c`; config `SeedNu4`, `SeedWidth`, `SeedX`&ndash;`SeedZ` |
+| Pinned spins (`Pinned`, used by Relax and the S3 solvers) | `PinBoundaryLayers()` in `initial_states.c` (there is no config key or GUI control yet) |
+| Colouring of the spins in the S3 model (`ColorBy`) | `NuColor()` and `EmitSpinGeometry()` in `visualization.c`; the `colour by` control in the View bar |
 | Damping, time step, temperature | damping and time step defaults in `magnoom_ctx_init()`; temperature has no explicit default and starts at zero (the `memset` in `magnoom_ctx_init()`); GUI in `setupTweakBar()` |
 | Non-adiabaticity `Xi`, Zhang&ndash;Li current `Curr_u` | no explicit defaults, both start at zero (the `memset` in `magnoom_ctx_init()`); GUI in `setupTweakBar()`; used in `solvers.c` |
-| Boundary conditions `Boundary[3]` (config `BCa`&ndash;`BCc`) | defaults in `magnoom_ctx_init()`; GUI in `setupTweakBar()` (`Boundary conditions` group); parsing via `CONFIG_SCALAR_FIELDS[]` |
+| Boundary conditions `Boundary[3]` (config `BCa`&ndash;`BCc`) | defaults in `magnoom_ctx_init()`; GUI in `setupTweakBar()` (`Boundary conditions` group, through `SetBoundary()`, which rebuilds the S3 gradient stencil); parsing via `CONFIG_SCALAR_FIELDS[]` |
 | Keyboard shortcuts | `GLFWKeyCallback()`, `HandleKeyDown()`, `HandleSpecialKey()`, and `key=`/`keyIncr=` options in `setupTweakBar()` |
