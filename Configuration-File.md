@@ -19,8 +19,8 @@ it.
 `magnoom.cfg.example` (repo root) is a reference listing of the keys
 `readConfigFile()` understands (except `ImageRecording`, described below) —
 lattice vectors, cell counts, shell count,
-boundary conditions, the default atom position, and the full set of per-atom
-anisotropy keys — each set to the same value `magnoom_ctx_init()` already
+boundary conditions, the spin model and its S3 parameters, the default atom
+position, and the full set of per-atom anisotropy keys — each set to the same value `magnoom_ctx_init()` already
 uses, so loading it changes nothing. Copy it to `magnoom.cfg` and edit the
 values you actually want to change; any key you omit keeps its default.
 
@@ -48,6 +48,56 @@ BCa = 1
 BCb = 1
 BCc = 0
 ```
+
+**Spin model (S2 or S3).** `Model = S2` (the default) is the usual model of
+unit vectors. `Model = S3` selects the regularized order parameter
+(n, nu_4) on the 3-sphere of Kuchkin et al., Commun. Phys. **9**, 147 (2026):
+the magnetization n may be shorter than one, with |n|^2 + nu_4^2 = 1, which
+lets a Bloch point exist without a singularity. The S3 model has the SIB and RK4 integrators; Heun, RK2 and
+Relax exist in the S2 model only, and there is no thermal noise in S3. The
+model can also be switched at run time in the `Spin model` control of the
+Parameters&Controls bar (F3); the switch is made between two iterations. The
+other keys below take effect in the S3 model only and keep their values while
+the S2 model is active. All of them are optional:
+
+```
+Model = S3
+
+# Penalty Kappa * nu_4^2 on every site (energy units); default 0
+Kappa = 0.05
+
+# Coefficient of the conservative term that changes |n|; default 0.
+# With Epsilon = 0 and nu_4 = 0 everywhere the state never leaves S2.
+Epsilon = 0.5
+
+# Last neighbour shell of the least-squares gradient that the Zhang-Li torque
+# uses: 0 (default) is the nearest shell, k takes shells 0..k.
+GradShell = 0
+
+# Direction of the Zhang-Li drift velocity u = Curr_u * (CurrDirX, CurrDirY, CurrDirZ),
+# in the length unit of the lattice vectors per time unit; default (1, 0, 0)
+CurrDirX = 1
+CurrDirY = 0
+CurrDirZ = 0
+
+# Seeds of nu_4 (the "Seed nu_4" buttons of the S3 group): SeedNu4 is the value
+# of the uniform seed (default 0.05); the localized seed is the Gaussian
+# exp(-r^2 / SeedWidth^2) (default width 3), centred on the centre of the box
+# shifted by (SeedX, SeedY, SeedZ) (default 0, 0, 0)
+SeedNu4 = 0.05
+SeedWidth = 3
+SeedX = 0
+SeedY = 0
+SeedZ = 0
+```
+
+`Model` accepts only `S2` or `S3`. `GradShell` must lie between `0` and
+`Shells - 1`; anything else is rejected with the usual
+`magnoom.cfg:<line>: ...` error, and the same check protects the model switch
+and the `GradShell` control. The states made by the initial-state buttons have
+nu_4 = 0, and an imported state gets nu_4 = +sqrt(1 - |n|^2) (the file holds n
+only); to get a Bloch-point core out of an S2 state either seed nu_4 or set
+`Epsilon` to a nonzero value.
 
 **Mode recording memory.** `ImageRecording = 1` enables the phase-resolved
 dynamical-mode recording of the F5 `BextAC` bar: the snapshot buffers are
