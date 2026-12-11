@@ -60,7 +60,7 @@ the Parameters&Controls bar (F3).
 unit vectors. `Model = S3` selects the regularized order parameter
 (n, nu_4) on the 3-sphere of Kuchkin et al., Commun. Phys. **9**, 147 (2026):
 the magnetization n may be shorter than one, with |n|^2 + nu_4^2 = 1, which
-lets a Bloch point exist without a singularity. The S3 model has the SIB and RK4 integrators; Heun, RK2 and
+lets a Bloch point exist without a singularity. The S3 model has the SIB, RK4 and NCG integrators; Heun, RK2 and
 Relax exist in the S2 model only, and there is no thermal noise in S3. The
 model can also be switched at run time in the `Spin model` control of the
 Parameters&Controls bar (F3); the switch is made between two iterations. The

@@ -72,12 +72,24 @@ Figure below illustrate the Magnoom window with main elements of interface:
       by RK (4). The `S3 model` group (S3 only) holds `kappa`, `epsilon` and
       `GradShell`; changing `GradShell` pauses the simulation while the gradient
       stencil is rebuilt.
-    * `Solver`: the S3 model has SIB and RK4; the other schemes are
+    * `Solver`: the S3 model has SIB, RK4 and NCG; the other schemes are
       refused with a message.
       `Relax` is a plain steepest descent without precession and noise: the
       `Time step` is the length of the descent step (the `Damping` is not used),
       and the step must stay below about 2 divided by the largest exchange-like
       coupling per spin, or the highest modes oscillate instead of relaxing.
+      `NCG` is a nonlinear conjugate-gradient minimizer (Polak&ndash;Ribi&egrave;re+ with
+      a near-exact line search) for both the S2 and the S3 model. One iteration
+      is one gradient and one line search, so it usually needs far fewer
+      iterations than `Relax`, and it needs no time step (`Time step` and
+      `Damping` are not used). Like `Relax` it minimizes the energy only: the
+      spin torques, the temperature and the epsilon term are ignored, and
+      pinned spins stay. It does not stop by itself: it keeps running until
+      `Max. Iteration` or a manual stop, and the `Torque` field shows how far
+      from a stationary state it is. Its buffers (about 250 bytes per site in
+      the S3 model) are allocated when `NCG` is first chosen; a dialog says so
+      if there is not enough memory. Parameters (field, exchange) and the spins
+      may be changed while it runs.
     * Changing a boundary condition in the S3 model pauses the simulation and
       rebuilds the Zhang&ndash;Li gradient stencil; in the S2 model it only
       sets the flag.
