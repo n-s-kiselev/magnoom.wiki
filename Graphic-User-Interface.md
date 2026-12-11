@@ -63,6 +63,10 @@ Figure below illustrate the Magnoom window with main elements of interface:
       direction of the uniformly polarized current.
     * `Solver`: the S3 model has SIB and RK4; the other schemes are
       refused with a message.
+      `Relax` is a plain steepest descent without precession and noise: the
+      `Time step` is the length of the descent step (the `Damping` is not used),
+      and the step must stay below about 2 divided by the largest exchange-like
+      coupling per spin, or the highest modes oscillate instead of relaxing.
     * Changing a boundary condition in the S3 model pauses the simulation and
       rebuilds the Zhang&ndash;Li gradient stencil; in the S2 model it only
       sets the flag.
