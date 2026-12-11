@@ -48,14 +48,20 @@ Figure below illustrate the Magnoom window with main elements of interface:
       [Configuration file](Configuration-File)). The switch is made between two
       iterations, also while the simulation runs, and a dialog reports what it
       did: that an S2-only integration scheme was replaced by SIB, that
-      Bloch-point cores cannot appear while epsilon = 0 (use the seed
+      Bloch-point cores cannot appear while epsilon = 0 (use the Set nu_4
       buttons), that the temperature is ignored in S3, or, when going back to
       S2, the energy before and after and the number of cores that had to be
       given a direction. The way back is not reversible, because the length
       of n is lost.
     * The `S3 model` group is visible in the S3 model only and keeps its
-      values in the S2 model: `kappa`, `epsilon`, the parameters of the two
-      seeds and the buttons `Seed nu_4 (uniform)` and `Seed nu_4 (localized)`.
+      values in the S2 model: `kappa` and `epsilon`. nu_4 is set in
+      the Initial_State menu, group `Set nu_4` (S3 model only):
+      `Set nu_4 (uniform)` uses `nu_4`; `Set nu_4 (localized)` uses `width`
+      and the centre shift `shift x/y/z`, in the length unit of the cell
+      vectors; `Set nu_4 (gradient)` uses `gradient c` and gives
+      nu_4 = c |grad n|^2 / max |grad n|^2, so the faster n changes the larger
+      nu_4 is (with c = 1 the site of the largest gradient, the core of a
+      hedgehog, gets n = 0).
     * The `Zhang-Li torque` group holds `xi`, `u`, the drift direction and, in
       the S3 model only, `GradShell`; changing `GradShell` pauses the
       simulation while the gradient stencil is rebuilt. The `Slonczewski

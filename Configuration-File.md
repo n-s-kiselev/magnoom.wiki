@@ -80,12 +80,15 @@ CurrDirX = 1
 CurrDirY = 0
 CurrDirZ = 0
 
-# Seeds of nu_4 (the "Seed nu_4" buttons of the S3 group): SeedNu4 is the value
-# of the uniform seed (default 0.05); the localized seed is the Gaussian
+# Settings of nu_4 (the "Set nu_4" buttons of the Initial_State menu): SeedNu4 is the value
+# of the uniform setting (default 0.05); the localized setting is the Gaussian
 # exp(-r^2 / SeedWidth^2) (default width 3), centred on the centre of the box
-# shifted by (SeedX, SeedY, SeedZ) (default 0, 0, 0)
+# shifted by (SeedX, SeedY, SeedZ) (default 0, 0, 0); the gradient setting is
+# nu_4 = SeedGradient * |grad n|^2 / max |grad n|^2 (SeedGradient in 0 .. 1,
+# default 0.1)
 SeedNu4 = 0.05
 SeedWidth = 3
+SeedGradient = 0.1
 SeedX = 0
 SeedY = 0
 SeedZ = 0
