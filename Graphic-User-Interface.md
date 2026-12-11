@@ -40,7 +40,7 @@ Figure below illustrate the Magnoom window with main elements of interface:
       `Ctrl+4` through `Ctrl+6` to show or hide spin filters 1 through 3.
     * The `Selected slice` control in the `Slices` group, or `Tab`, chooses
       the slice that `Up` and `Down` move: a, b, c, or none. The selected slice
-      is marked by four red L-shaped corners and can be moved while hidden.
+      is marked by four magenta L-shaped corners and can be moved while hidden.
   4. Parameters&Controls menu (use F3-key to show/hide parameters menu)
 
     * `Spin model` chooses between S2 (unit vectors) and S3 (the regularized
@@ -54,11 +54,14 @@ Figure below illustrate the Magnoom window with main elements of interface:
       given a direction. The way back is not reversible, because the length
       of n is lost.
     * The `S3 model` group is visible in the S3 model only and keeps its
-      values in the S2 model: `kappa`, `epsilon`, `GradShell`, the direction
-      of the Zhang&ndash;Li drift, the parameters of the two seeds and the
-      buttons `Seed nu_4 (uniform)` and `Seed nu_4 (localized)`. Changing
-      `GradShell` pauses the simulation while the gradient stencil is rebuilt.
-    * `Integration scheme`: the S3 model has SIB and RK4; the other schemes are
+      values in the S2 model: `kappa`, `epsilon`, the parameters of the two
+      seeds and the buttons `Seed nu_4 (uniform)` and `Seed nu_4 (localized)`.
+    * The `Zhang-Li torque` group holds `xi`, `u`, the drift direction and, in
+      the S3 model only, `GradShell`; changing `GradShell` pauses the
+      simulation while the gradient stencil is rebuilt. The `Slonczewski
+      torque` group (below it) holds the amplitude and the polarization
+      direction of the uniformly polarized current.
+    * `Solver`: the S3 model has SIB and RK4; the other schemes are
       refused with a message.
     * Changing a boundary condition in the S3 model pauses the simulation and
       rebuilds the Zhang&ndash;Li gradient stencil; in the S2 model it only
