@@ -49,6 +49,13 @@ BCb = 1
 BCc = 0
 ```
 
+**Spin torque.** `Torque = None` (the default), `ZhangLi` or `Slonczewski`
+selects the one torque of the electric current that acts; the parameters of
+the others are kept but have no effect. `ZhangLi` exists in RK2 and RK4 of the
+S2 model and in SIB and RK4 of the S3 model (S2 Heun and SIB refuse it; Relax
+ignores every torque). It can also be chosen at run time with `Spin torque` in
+the Parameters&Controls bar (F3).
+
 **Spin model (S2 or S3).** `Model = S2` (the default) is the usual model of
 unit vectors. `Model = S3` selects the regularized order parameter
 (n, nu_4) on the 3-sphere of Kuchkin et al., Commun. Phys. **9**, 147 (2026):

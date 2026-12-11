@@ -62,11 +62,16 @@ Figure below illustrate the Magnoom window with main elements of interface:
       nu_4 = c |grad n|^2 / max |grad n|^2, so the faster n changes the larger
       nu_4 is (with c = 1 the site of the largest gradient, the core of a
       hedgehog, gets n = 0).
-    * The `Zhang-Li torque` group holds `xi`, `u`, the drift direction and, in
-      the S3 model only, `GradShell`; changing `GradShell` pauses the
-      simulation while the gradient stencil is rebuilt. The `Slonczewski
-      torque` group (below it) holds the amplitude and the polarization
-      direction of the uniformly polarized current.
+    * `Spin torque` chooses the torque of the electric current: `None`,
+      `Zhang-Li` or `Slonczewski`. Only the chosen one acts and only its
+      parameters are shown. The `Zhang-Li torque` group holds `xi`, `u` and,
+      in the S3 model, the drift direction. The `Slonczewski torque` group
+      holds `STT strength` and `Spin polarization`. `Zhang-Li` is refused
+      with a message in S2 Heun and SIB (it exists in RK (2) and RK (4) of S2
+      and in both S3 solvers); going back to S2 under `Zhang-Li` replaces SIB
+      by RK (4). The `S3 model` group (S3 only) holds `kappa`, `epsilon` and
+      `GradShell`; changing `GradShell` pauses the simulation while the gradient
+      stencil is rebuilt.
     * `Solver`: the S3 model has SIB and RK4; the other schemes are
       refused with a message.
       `Relax` is a plain steepest descent without precession and noise: the
