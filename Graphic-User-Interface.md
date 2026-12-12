@@ -76,8 +76,10 @@ Figure below illustrate the Magnoom window with main elements of interface:
       refused with a message.
       `Relax` is a plain steepest descent without precession and noise: the
       `Time step` is the length of the descent step (the `Damping` is not used),
-      and the step must stay below about 2 divided by the largest exchange-like
-      coupling per spin, or the highest modes oscillate instead of relaxing.
+      and the step must be small enough, or the highest modes oscillate instead
+      of relaxing: for a ferromagnet with six neighbours and `J = 1` the step
+      0.03 converged, 0.04 stayed in a small oscillation and 0.05 did not settle
+      (the limit scales inversely with the strongest coupling per spin).
       `NCG` is a nonlinear conjugate-gradient minimizer (Polak&ndash;Ribi&egrave;re+ with
       a near-exact line search) for both the S2 and the S3 model. One iteration
       is one gradient and one line search, so it usually needs far fewer
@@ -86,10 +88,11 @@ Figure below illustrate the Magnoom window with main elements of interface:
       spin torques, the temperature and the epsilon term are ignored, and
       pinned spins stay. It does not stop by itself: it keeps running until
       `Max. Iteration` or a manual stop, and the `Torque` field shows how far
-      from a stationary state it is. Its buffers (about 250 bytes per site in
-      the S3 model) are allocated when `NCG` is first chosen; a dialog says so
-      if there is not enough memory. Parameters (field, exchange) and the spins
-      may be changed while it runs.
+      from a stationary state it is. Its buffers (about 320 bytes per site) are
+      allocated when `NCG` is first chosen; a dialog says so if there is not
+      enough memory. Parameters (field, exchange) and the spins may be changed
+      while it runs. The speed of the solvers is compared on the page
+      [Simple performance test](Simple-Performance-Test).
     * Changing a boundary condition in the S3 model pauses the simulation and
       rebuilds the Zhang&ndash;Li gradient stencil; in the S2 model it only
       sets the flag.
