@@ -14,7 +14,7 @@ live on its F3 `Parameters&Controls` bar. Config keys are read by
 
 | What you want to change | Where to look |
 | --- | --- |
-| Compile-time limits `MAX_ATOMS_PER_BLOCK`, `MAX_SHELL_NUM`, `THREADS_NUMBER` | `#define`s near the top of `magnoom.c` |
+| Compile-time limits `MAX_ATOMS_PER_BLOCK`, `MAX_SHELL_NUM`, `MAX_THREADS` (the number of calculation threads is the config key `Threads`, resolved by `magnoom_resolve_thread_count()`) | `#define`s near the top of `magnoom.c` |
 | Crystal basis / atoms per block (config `Atom<N>x/y/z`) | `magnoom_ctx_set_block()` in `magnoom.c`; parsing in `readConfigFile()` |
 | Unit-cell lattice vectors `abc[][3]` (config `ax`&ndash;`cz`) | defaults in `magnoom_ctx_init()`; parsing via `CONFIG_SCALAR_FIELDS[]` |
 | Super-cell size `uABC[3]` (config `Na`&ndash;`Nc`) | defaults in `magnoom_ctx_init()`; parsing via `CONFIG_SCALAR_FIELDS[]` |
