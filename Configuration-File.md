@@ -174,7 +174,7 @@ MaxIteration = 100000
 StopTorque = 0
 Record = 0
 RecordEvery = 100
-# Calculation threads: 0 = the logical processors of the machine; at most 64 and not more than the
+# Calculation threads: 0 = the physical cores of the machine; at most 64 and not more than the
 # longest side of the lattice. The number in use is printed at start, after the table of the neighbor pairs.
 Threads = 0
 # Folder of the outputs (by default the folder of the program) and the file name of the export

@@ -22,8 +22,8 @@ oscillates); NCG has no step. The tables give the time of one iteration and the 
 The 100-iteration renormalization of the engine is done between the iterations and is not counted.
 
 **Machine.** AMD Ryzen 9 3950X (16 cores, 32 threads, up to 4.7&nbsp;GHz), 31&nbsp;GB RAM, Linux 7.2.15 x86_64,
-gcc 15.2.0, the test build (`-O2`; the program itself is built with `-O3`), 9 calculation threads (the compile-time
-`THREADS_NUMBER`). One run of each, on a desktop that was otherwise idle.
+gcc 15.2.0, the test build (`-O2`; the program itself is built with `-O3`), 9 calculation threads (the key `Threads` of the
+[configuration file](Configuration-File) sets the number in the program; the test program uses 9 unless told otherwise). One run of each, on a desktop that was otherwise idle.
 
 **Strong field, `B = 0.5`** (the minimum, E/N = &minus;3.5, is reached by all):
 
@@ -67,3 +67,27 @@ What the numbers say:
 The measurement is a mode of the test program: `./nob -test` builds it, then
 `build/s3_test-<platform> --benchmark-minimizers 128 800` (lattice size and the largest number of iterations) prints these tables.
 Add the numbers of another machine by running the same command there.
+
+## Scaling with the number of calculation threads
+
+The time of one iteration on the same 128 &times; 128 &times; 128 lattice (strong field, random start) for 1 to 32 calculation threads,
+the same machine as above (16 cores, 2 hardware threads each), the mean of 25 iterations, in milliseconds:
+
+| solver | 1 | 2 | 4 | 8 | 16 | 32 |
+|---|---|---|---|---|---|---|
+| S2 Relax | 261 | 186 | 132 | 128 | 108 | 129 |
+| S2 SIB | 511 | 384 | 257 | 225 | 183 | 227 |
+| S2 RK4 | 1102 | 772 | 518 | 468 | 356 | 469 |
+| S2 NCG | 1150 | 803 | 541 | 480 | 415 | 439 |
+| S3 SIB | 850 | 551 | 365 | 318 | 253 | 296 |
+| S3 RK4 | 1184 | 848 | 609 | 571 | 465 | 606 |
+| S3 NCG | 1392 | 930 | 649 | 622 | 485 | 491 |
+
+* The speed-up at 16 threads is a factor of 2.8 to 3.2: the solvers read and write a lot of memory per site, and
+  above 4 threads the gain per thread is small.
+* The fastest is one thread per physical core. The second hardware thread of a core brings nothing (NCG) or costs 15 to 30 percent
+  (the others), because the threads wait for each other at the barriers. Therefore `Threads = 0` in the
+  [configuration file](Configuration-File) means the number of physical cores.
+* One machine, one run; the command is `build/s3_test-<platform> --benchmark-minimizers 128 25 <threads>` (lattice size, the largest number of
+  iterations, number of threads).
+
