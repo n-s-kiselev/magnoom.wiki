@@ -2,7 +2,9 @@
 
 `magnoom.cfg` configures Magnoom at startup. It is opened from the current
 working directory, not from the directory of the executable, so start Magnoom
-from the folder that holds the file (normally the repository root). It uses
+from the folder that holds the file (normally the repository root). Another
+file is chosen with the first command-line argument, `./magnoom batch.cfg`;
+a file given this way must exist (nothing is created for it). It uses
 plain `key = value` lines; `#` starts a comment that runs to
 the end of the line, blank lines are ignored, and whitespace around keys,
 `=`, and values is ignored. Unknown keys and malformed or out-of-range values
@@ -18,10 +20,12 @@ it.
 
 `magnoom.cfg.example` (repo root) is a reference listing of the keys
 `readConfigFile()` understands (except `ImageRecording`, described below) —
-lattice vectors, cell counts, shell count,
-boundary conditions, the spin model and its S3 parameters, the default atom
-position, and the full set of per-atom anisotropy keys — each set to the same value `magnoom_ctx_init()` already
-uses, so loading it changes nothing. Copy it to `magnoom.cfg` and edit the
+lattice vectors, cell counts, shell count, boundary conditions, the spin model
+and its S3 parameters, the run, the dynamics and the start state (below), a one-atom
+simple-cubic basis, and the full set of per-atom anisotropy keys. The values of the
+run keys are the defaults; the lattice and the atom are a simple cubic example, not
+the compiled-in default (a four-atom cell of an EuSi-type crystal that is used when
+the file has no lattice or atom keys). Copy it to `magnoom.cfg` and edit the
 values you actually want to change; any key you omit keeps its default.
 
 ```
@@ -109,6 +113,93 @@ nu_4 = 0, and an imported state gets nu_4 = +sqrt(1 - |n|^2) (the file holds n
 only); to get a Bloch-point core out of an S2 state either seed nu_4 or set
 `Epsilon` to a nonzero value.
 
+## The run: parameters, start state, stop criteria, batch mode
+
+Every parameter that the interface offers for a run can also be set in the file. All the keys
+are optional (an omitted key keeps the value of the interface), invalid values are rejected with the line number,
+and the file that Magnoom writes when `magnoom.cfg` is missing lists all of them.
+
+```
+# Mode: Interactive (the window; the default) or Silent (no window, no graphics; for batch runs)
+Mode = Interactive
+
+# Exchange constants per shell (shell 0, 1, ...): Heisenberg J, biquadratic Bq, Dzyaloshinskii-Moriya D
+J0 = 1
+Bq0 = 0
+D0 = 0.1963495
+
+# Static external field: magnitude and direction (polar angle theta, azimuth phi; degrees)
+BextDC = 0.0135
+BextDCTheta = 0
+BextDCPhi = 0
+
+# Dynamics: Solver is Heun, SIB, RK2, RK4, Relax or NCG (names without spaces, case does not matter);
+# time step (the step of the descent in Relax; unused by NCG), damping (unused by Relax and NCG),
+# temperature, precession (0 or 1). A solver that the model or the torque cannot use
+# (Relax in S3, Zhang-Li in Heun or SIB) is replaced at start, with a message, by SIB or RK4.
+Solver = Relax
+TimeStep = 0.01
+Damping = 0.01
+Temperature = 0
+Precession = 1
+
+# Amplitudes of the torques (the key Torque says which one acts)
+Xi = 0
+DriftSpeed = 0
+STTStrength = 0
+SpinPolarizationX = 0
+SpinPolarizationY = 0
+SpinPolarizationZ = 1
+
+# Start state: Random, Homogeneous, Skyrmion1, Skyrmion2, Bimeron, BobberTop, BobberBottom,
+# BobberLattice, BobberLatticeTop, BobberLatticeBottom, Hopfion, Spiral, SkyrmionLattice,
+# Globula, MultiQ or Normalize, with its size, three parameters and direction
+InitialState = Random
+InitialSize = 12
+InitialParam1 = 0
+InitialParam2 = 0
+InitialParam3 = 0
+InitialDirX = 0
+InitialDirY = 0
+InitialDirZ = 1
+# An OVF file that replaces the initial state (the lattice must match; the format is the one the export writes)
+# InitialFile = state.ovf
+# Outer layers of sites that stay fixed, and the setting of nu_4 in the S3 model
+# (None, Uniform, Localized or Gradient; with the Seed keys above)
+PinLayers = 0
+Nu4Setting = None
+
+# Limits and the recording of the table table.csv every RecordEvery iterations
+MaxIteration = 100000
+StopTorque = 0
+Record = 0
+RecordEvery = 100
+# Folder of the outputs (by default the folder of the program) and the file name of the export
+# OutputDirectory = results
+# OutputFile = state.ovf
+```
+
+**Stop criteria.** The run stops by itself when `MaxIteration` iterations have been made, or, if
+`StopTorque` is above 0, as soon as the maximum torque (the `Torque` field of the Info bar) falls below
+it. For the minimizers `Relax` and `NCG` this means a stationary state within the threshold; with a temperature above
+zero the torque does not fall below a threshold and only `MaxIteration` stops the run. The same two criteria work in the
+window (`Max. Iteration` and `Stop at torque` in the Parameters&Controls bar); a terminal line says
+which one stopped the run.
+
+**Batch runs without a window.** With `Mode = Silent` Magnoom opens no window and uses no graphics (a display is not needed):
+
+```
+./magnoom batch.cfg
+```
+
+It builds the model, applies the start state, runs until a stop criterion is met, writes the recording `table.csv`
+(iteration, time, the average magnetization and the total energy every `RecordEvery` iterations, into `OutputDirectory`),
+prints one summary line with the iterations, the reason of the stop, the energy per site, the maximum torque and the
+time, and exits with the code 0 (1 after an error: an unreadable configuration, a solver that cannot run, or a run
+that could never stop, i.e. `MaxIteration = 0` without `StopTorque`). Several silent runs may run at the same time. Without
+`Record = 1` the run writes nothing but the summary line. The terminal gets the same tables of the lattice as in the
+interactive mode, and the messages that the window would show as dialogs.
+
 **Mode recording memory.** `ImageRecording = 1` enables the phase-resolved
 dynamical-mode recording of the F5 `BextAC` bar: the snapshot buffers are
 allocated at startup and the `Mode recording`, `Num Mode Average`, and
@@ -119,8 +210,8 @@ saves that memory and leaves the controls out. Only `0` and `1` are accepted.
 `magnoom_ctx_set_block()`'s target) is configured with `Atom<N>x`/`Atom<N>y`/
 `Atom<N>z` keys, `N` starting at `0` and counting up with no gaps — the number
 of atoms is inferred from how many are given, up to `MAX_ATOMS_PER_BLOCK = 5`.
-If no `AtomNx/y/z` keys are present, the built-in one-atom simple-cubic basis
-(`{0.5, 0.5, 0.5}`) is kept. Positions are given in the same Cartesian units
+If no `AtomNx/y/z` keys are present, the compiled-in basis is kept (four atoms of an
+EuSi-type cell); the one-atom simple-cubic basis `{0.5, 0.5, 0.5}` has to be given. Positions are given in the same Cartesian units
 as the lattice vectors above, and must map to a fractional position inside
 the half-open unit cell `[0, 1)` once expressed in that lattice basis. For
 example, a two-atom basis:

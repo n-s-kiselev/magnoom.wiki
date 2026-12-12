@@ -93,6 +93,11 @@ Figure below illustrate the Magnoom window with main elements of interface:
       enough memory. Parameters (field, exchange) and the spins may be changed
       while it runs. The speed of the solvers is compared on the page
       [Simple performance test](Simple-Performance-Test).
+    * `Max. Iteration` and `Stop at torque` (Parameters&Controls bar, next to the recording controls) stop the run by itself: after that many
+      iterations, or as soon as the maximum torque (the `Torque` field of the Info bar) falls below the
+      value (0 switches the second one off). A line in the terminal says which one stopped the run. The same
+      two limits are the keys `MaxIteration` and `StopTorque` of the configuration file, where `Mode = Silent` also
+      runs without a window ([Configuration file](Configuration-File)).
     * Changing a boundary condition in the S3 model pauses the simulation and
       rebuilds the Zhang&ndash;Li gradient stencil; in the S2 model it only
       sets the flag.
