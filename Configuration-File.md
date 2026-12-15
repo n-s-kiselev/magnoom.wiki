@@ -177,10 +177,21 @@ RecordEvery = 100
 # Calculation threads: 0 = the physical cores of the machine; at most 64 and not more than the
 # longest side of the lattice. The number in use is printed at start, after the table of the neighbor pairs.
 Threads = 0
+# NCG minimizer: order of the energy series along the search direction, 2 to 6. 2 = parabola, 3 = cubic,
+# 4 and above = Pade [2/2]. A low order makes an iteration cheaper (the series is the main cost of it).
+NCGSeriesOrder = 2
 # Folder of the outputs (by default the folder of the program) and the file name of the export
 # OutputDirectory = results
 # OutputFile = state.ovf
 ```
+
+**NCG series order.** `NCGSeriesOrder` (2 to 6, default 2) sets how many terms of the energy along the search direction
+the `NCG` minimizer computes before it chooses the step: order 2 takes the minimum of the parabola, order 3 the minimum
+of the cubic, orders 4 to 6 the minimum of the Padé approximant [2/2] built from the first four terms (the fallbacks
+are the same). The order is read at the start; the series is the main cost of an iteration, so order 2 is the cheapest
+(on a 40x40x21 skyrmion tube, one thread: 21 ms per iteration against 36 ms at order 6), and on the tests made so far it
+needs about the same number of iterations as the higher orders (the minimum of a single-site chain, a ferromagnet and a
+hedgehog are reached by every order; on the tube the parabola was not slower). A value outside 2 to 6 is an error.
 
 **Stop criteria.** The run stops by itself when `MaxIteration` iterations have been made, or, if
 `StopTorque` is above 0, as soon as the maximum torque (the `Torque` field of the Info bar) falls below
