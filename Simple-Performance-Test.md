@@ -91,3 +91,45 @@ the same machine as above (16 cores, 2 hardware threads each), the mean of 25 it
 * One machine, one run; the command is `build/s3_test-<platform> --benchmark-minimizers 128 25 <threads>` (lattice size, the largest number of
   iterations, number of threads).
 
+
+## Convergence in terms of the energy (series order 2, 16 threads)
+
+The tables above use the torque as the stopping measure. Here the measure is the energy above the minimum per site, with the NCG line search at the
+default `NCGSeriesOrder = 2` (see the [configuration file](Configuration-File)), 16 calculation threads, the same machine as above, Linux only, one run
+from one random start. Iterations (time of the iterations alone) until the energy per site is 1e-4 / 1e-6 / 1e-8 above the minimum.
+
+**Ferromagnet, 48 &times; 48 &times; 48 sites** (the minimum is &minus;3 &minus; B per site exactly; command
+`build/s3_test-<platform> --benchmark-minimizers 48 3000 16`):
+
+| solver | B = 0.5: 1e-4 | 1e-6 | 1e-8 | B = 0.05: 1e-4 | 1e-6 | 1e-8 |
+|---|---|---|---|---|---|---|
+| S2 Relax | 66 (0.5 s) | 96 (0.6 s) | 129 (0.9 s) | 489 (3.4 s) | 794 (5.5 s) | 1157 (8.0 s) |
+| S2 SIB | 54 (0.7 s) | 88 (1.1 s) | 124 (1.5 s) | 351 (4.2 s) | 644 (7.8 s) | 993 (12.0 s) |
+| S2 RK4 | 59 (1.4 s) | 97 (2.3 s) | 137 (3.3 s) | 388 (9.3 s) | 716 (17.2 s) | 1109 (26.7 s) |
+| **S2 NCG** | **28** (0.5 s) | **34** (0.5 s) | **40** (0.6 s) | **88** (1.3 s) | **108** (1.6 s) | **126** (1.8 s) |
+| S3 SIB | 53 (0.9 s) | 86 (1.5 s) | 121 (2.1 s) | 320 (5.6 s) | 603 (10.6 s) | 952 (16.7 s) |
+| S3 RK4 | 56 (1.6 s) | 93 (2.6 s) | 132 (3.7 s) | 352 (9.9 s) | 666 (18.7 s) | 1051 (29.5 s) |
+| **S3 NCG** | **19** (0.4 s) | **25** (0.5 s) | **30** (0.5 s) | **68** (1.2 s) | **86** (1.5 s) | **105** (1.8 s) |
+
+An iteration takes 6.6 ms (Relax), 12 (S2 SIB), 24 (S2 RK4), 15 (S2 NCG) in the strong field. To 1e-8 the S2 NCG is 1.5 times faster than
+`Relax` in time (3.2 times in iterations) in the strong field and 4.4 times faster (9 times in iterations) in the weak one.
+
+**A skyrmion tube in the conical phase**, 40 &times; 40 &times; 21 sites, J = 1, D = tan q with q = 4&pi;/21, field 0.5 of the saturation field,
+periodic in all directions, start: a tube of radius 6 in the cone. The reference is the state to which NCG converged (torque 9e-10, 5073 iterations,
+30 s); command `build/s3_test-<platform> --benchmark-skyrmion 16 0.5 12000`:
+
+| solver | ms per iteration | 1e-4 | 1e-6 | 1e-8 |
+|---|---|---|---|---|
+| S2 Relax | 2.7 | 282 (0.76 s) | 788 (2.1 s) | not reached in 12000 |
+| S2 SIB | 4.1 | 87 (0.36 s) | 313 (1.3 s) | not reached |
+| S2 RK4 | 8.0 | 90 (0.69 s) | 335 (2.7 s) | not reached |
+| **S2 NCG** | 6.2 | **40** (0.25 s) | **57** (0.36 s) | **748** (4.7 s) |
+
+* To 1e-6 the NCG is 6 times faster than `Relax` in time (14 times in iterations). Only NCG reaches 1e-8: the others stop 3.3&ndash;3.5e-8
+  above the reference after 12000 iterations, the same offset for all of them, which looks like a property of the flat minimum (soft modes) and not of one method.
+* By the torque the picture is different: NCG needs 2444 iterations to a torque of 1e-6 and `Relax` 3507; the torque of this
+  system does not fall monotonically (soft modes), so the energy is the more reliable measure of how close the state is.
+* The reference is found by NCG itself, so its own gap is zero by definition. One system, one run.
+
+**The cost of an iteration.** The series of the energy along the search direction counts every bond of the neighbour list once (the list holds each bond
+twice, as a canonical entry and its reciprocal). This made an NCG iteration on the tube 17 percent shorter (7.1 to 5.9 ms) without changing the trajectory.
