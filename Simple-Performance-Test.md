@@ -133,3 +133,57 @@ periodic in all directions, start: a tube of radius 6 in the cone. The reference
 
 **The cost of an iteration.** The series of the energy along the search direction counts every bond of the neighbour list once (the list holds each bond
 twice, as a canonical entry and its reciprocal). This made an NCG iteration on the tube 17 percent shorter (7.1 to 5.9 ms) without changing the trajectory.
+
+## A hopfion with competing exchange (Bogolubsky model)
+
+Simple cubic lattice, periodic in all directions, Heisenberg exchange in the first four shells with J = 61, &minus;10, 0, &minus;5
+(the shells at the distances 1, &radic;2, &radic;3 and 2), no field, no DMI, no anisotropy. The ferromagnetic state has the energy &minus;108 per
+site, the stiffness of the long waves is small (the sum of J z r&sup2; over the shells is 6, against 366 for the nearest neighbours alone),
+so the hopfion is large. The start is the initial state *Hopfion* of the program with the size parameter 14 in the ferromagnetic
+background along +z. The own energy of the hopfion is E &minus; E<sub>ferro</sub>, the energy of the box with the hopfion minus that of the same box
+in the ferromagnetic state (the total, not per site). 16 calculation threads, the machine of the tables above, Linux only, NCG with the default
+`NCGSeriesOrder = 2`. A hopfion of the size 8 is not stable: it collapses into the ferromagnet within about 600 iterations; the sizes 14 and 20 end
+in the same hopfion.
+
+**Convergence compared with the fixed-step solvers**, box 40 &times; 40 &times; 40. The reference is the NCG run to a torque of 1e-9
+(1561 iterations, 32 s): E &minus; E<sub>ferro</sub> = 1261.2864 (start: 1936.26). The steps of the fixed-step solvers are the largest ones that are stable with
+a margin: at 32<sup>3</sup> `Relax` diverged at 0.001, SIB at 0.003 and RK4 at 0.006 (the scan is the mode `--benchmark-hopfion-scan`).
+
+| solver | step | ms per iteration | iterations (time) to the energy 0.1 / 1e-3 / 1e-5 above the reference | the energy above the reference after 5000 iterations |
+|---|---|---|---|---|
+| S2 Relax | 0.0004 | 10.4 | not reached in 20000 | 8.5 |
+| S2 SIB | 0.0015 | 21.6 | not reached in 20000 | 5.3 |
+| S2 RK4 | 0.003 | 42.4 | not reached in 20000 | 5.5 |
+| **S2 NCG** | | 20.9 | **239** (5.0 s) / **478** (10.0 s) / **678** (14.2 s) | 1e-5 reached after 678 |
+
+(The 20000-iteration column comes from an earlier run of the same command; its torque at the end was 3e-3 for Relax, 1.7e-3 for SIB, 2e-3 for RK4.)
+The fixed-step solvers need a step of about 1/1000 of the nearest-neighbour exchange for stability, while the soft modes of the hopfion relax
+on a scale set by the stiffness 6: the condition number is of the order of 10<sup>3</sup> and the iterations are far apart in speed. In this problem
+NCG reaches in 14 s what the others do not reach in 200 s (Relax) to 850 s (RK4).
+
+**The own energy against the size of the box**, NCG from the same start to a torque of 1e-5 (command
+`build/s3_test-<platform> --benchmark-hopfion-box 14 16 4000 1e-5 24 32 40 48 56 64 72 80 96 112`):
+
+| box | iterations (time) | E &minus; E<sub>ferro</sub> | reversed volume &Sigma;(1&minus;n<sub>z</sub>)/2 | radius of the reversed region |
+|---|---|---|---|---|
+| 24<sup>3</sup> | 724 (4 s) | 1348.2378 | 1362 | 6.7 |
+| 32<sup>3</sup> | 795 (7 s) | 1286.0486 | 2391 | 8.0 |
+| 40<sup>3</sup> | 865 (17 s) | 1261.2864 | 3287 | 8.9 |
+| 48<sup>3</sup> | 1020 (30 s) | 1250.1947 | 3981 | 9.2 |
+| 56<sup>3</sup> | 1219 (66 s) | 1244.5941 | 4507 | 9.3 |
+| 64<sup>3</sup> | 1368 (85 s) | 1241.4807 | 4912 | 9.5 |
+| 72<sup>3</sup> | 1396 (120 s) | 1239.6166 | 5230 | 9.6 |
+| 80<sup>3</sup> | 1433 (154 s) | 1238.4338 | 5485 | 9.6 |
+| 96<sup>3</sup> | 1521 (295 s) | 1237.1046 | 5868 | 9.6 |
+| 112<sup>3</sup> | 1736 (563 s) | 1236.4347 | 6140 | 9.6 |
+
+* The own energy decreases with the size of the box and saturates: a fit of E(L) = E<sub>&infin;</sub> + c / L<sup>p</sup> to the boxes from 48 to 112 gives
+  p = 3.06 and E<sub>&infin;</sub> = 1235.3 (with p fixed to 3: 1235.2&ndash;1235.3). At L = 112 the box value is 1.1 (0.09 percent) above that limit,
+  at L = 64 it is 6.2 above, at L = 24 it is 113 above. The own energy of a hopfion should therefore be quoted for boxes of at least 80 sites.
+* The radius of the reversed region reaches 9.6 sites from the box of 72, while the volume with &Sigma;(1&minus;n<sub>z</sub>)/2 still grows (the tail of the
+  texture is long), consistent with the power law above and not with an exponential approach.
+* One start (size 14), one run per box, and the torque of 1e-5 (the energy error of that is far below the differences in the table, the shape may still change
+  in the tail). The fit is of three parameters on ten points. Only Linux.
+
+The test `test_bogolubsky_hopfion` of the test program checks the 24<sup>3</sup> and 32<sup>3</sup> values and that the ferromagnet energy is exactly &minus;108;
+the comparison is `build/s3_test-<platform> --benchmark-hopfion 40 14 16 5000` (box, size parameter, threads, largest number of iterations).
