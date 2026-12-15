@@ -13,3 +13,4 @@
 - [ ] Dipole–dipole interaction
 - [ ] Iso-surface mode by use of [marching cube algorithm](https://en.wikipedia.org/wiki/Marching_cubes)
 - [x] NCG minimizer: every bond of the neighbour list is counted once instead of twice in the series of the energy (about 17% less time per iteration on the tube-in-cone test, 16 threads)
+- [ ] NCG minimizer: take the modulo and the boundary tests out of the inner loop of the pair series (split the range of `na` into an interior part with a constant index offset to the neighbour and a short edge part; or copy ghost cells once as a padded lattice); first measure how much of an iteration the index arithmetic takes, then add a closed-form pair kernel for series order 2
