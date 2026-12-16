@@ -12,9 +12,9 @@ The figure below illustrates an inter-thread synchronisation scheme implemented 
 
 ## Solvers and minimizers on a $128 \times 128 \times 128$ lattice
 
-How fast do the solvers of the S2 and the S3 model bring a random state to equilibrium? A ferromagnet (`J = 1`, nearest
+How fast do the solvers of the $\mathbb{S}^2$ and the $\mathbb{S}^3$ model bring a random state to equilibrium? A ferromagnet (`J = 1`, nearest
 neighbours on a simple cubic lattice, periodic boundaries, no other interaction) of $2\,097\,152$ sites relaxes in a
-field along *z* from the same random state; the S3 solvers start from a random unit vector of the 4D sphere
+field along *z* from the same random state; the $\mathbb{S}^3$ solvers start from a random unit vector of the 4D sphere
 (`kappa = 0.05`, `epsilon = 0`). The damping of the dynamical solvers is 1; the time steps are
 0.1 (SIB) and 0.2 (RK4), close to the largest stable ones; `Relax` takes the step 0.03 (0.04 already
 oscillates); NCG has no step. The tables give the time of one iteration and the number of iterations
@@ -22,43 +22,42 @@ oscillates); NCG has no step. The tables give the time of one iteration and the 
 The 100-iteration renormalization of the engine is done between the iterations and is not counted.
 
 **Machine.** AMD Ryzen 9 3950X (16 cores, 32 threads, up to 4.7 GHz), 31 GB RAM, Linux 7.2.15 x86_64,
-gcc 15.2.0, the test build (`-O2`; the program itself is built with `-O3`), 9 calculation threads (the key `Threads` of the
-[configuration file](Configuration-File) sets the number in the program; the test program uses 9 unless told otherwise). One run of each, on a desktop that was otherwise idle.
+gcc 15.2.0, the test build (`-O2`; the program itself is built with `-O3`), 9 calculation threads (the key `Threads` of the [configuration file](Configuration-File) sets the number in the program; the test program uses 9 unless told otherwise). One run of each, on a desktop that was otherwise idle.
 
 **Strong field, `B = 0.5`** (the minimum, $E/N = -3.5$, is reached by all):
 
 | solver | ms per iteration | iterations (time) to 1e-3 | to 1e-6 | to 1e-9 |
 |---|---|---|---|---|
-| S2 Relax | 117 | 118 (14 s) | 215 (25 s) | 320 (37 s) |
-| S2 SIB | 223 | 105 (24 s) | 215 (48 s) | 333 (74 s) |
-| S2 RK4 | 457 | 117 (54 s) | 242 (110 s) | 372 (170 s) |
-| **S2 NCG** | 523 | **38** (20 s) | **54** (28 s) | **70** (37 s) |
-| S3 SIB | 318 | 101 (32 s) | 211 (67 s) | 329 (105 s) |
-| S3 RK4 | 570 | 115 (66 s) | 238 (135 s) | 369 (210 s) |
-| **S3 NCG** | 608 | **36** (22 s) | **51** (31 s) | **68** (41 s) |
+| $\mathbb{S}^2$ Relax | 117 | 118 (14 s) | 215 (25 s) | 320 (37 s) |
+| $\mathbb{S}^2$ SIB | 223 | 105 (24 s) | 215 (48 s) | 333 (74 s) |
+| $\mathbb{S}^2$ RK4 | 457 | 117 (54 s) | 242 (110 s) | 372 (170 s) |
+| **$\mathbb{S}^2$ NCG** | 523 | **38** (20 s) | **54** (28 s) | **70** (37 s) |
+| $\mathbb{S}^3$ SIB | 318 | 101 (32 s) | 211 (67 s) | 329 (105 s) |
+| $\mathbb{S}^3$ RK4 | 570 | 115 (66 s) | 238 (135 s) | 369 (210 s) |
+| **$\mathbb{S}^3$ NCG** | 608 | **36** (22 s) | **51** (31 s) | **68** (41 s) |
 
 **Weak field, `B = 0.05`** (soft modes; at most 800 iterations; the minimum is $E/N = -3.05$):
 
 | solver | ms per iteration | iterations (time) to 1e-3 | to 1e-6 | to 1e-9 |
 |---|---|---|---|---|
-| S2 Relax | 115 | not reached | not reached | not reached |
-| S2 SIB | 224 | 644 (144 s) | not reached | not reached |
-| S2 RK4 | 455 | 744 (339 s) | not reached | not reached |
-| **S2 NCG** | 509 | **151** (77 s) | **199** (101 s) | **249** (127 s) |
-| S3 SIB | 316 | 637 (202 s) | not reached | not reached |
-| S3 RK4 | 574 | 731 (419 s) | not reached | not reached |
-| **S3 NCG** | 616 | **131** (81 s) | **179** (110 s) | **229** (141 s) |
+| $\mathbb{S}^2$ Relax | 115 | not reached | not reached | not reached |
+| $\mathbb{S}^2$ SIB | 224 | 644 (144 s) | not reached | not reached |
+| $\mathbb{S}^2$ RK4 | 455 | 744 (339 s) | not reached | not reached |
+| **$\mathbb{S}^2$ NCG** | 509 | **151** (77 s) | **199** (101 s) | **249** (127 s) |
+| $\mathbb{S}^3$ SIB | 316 | 637 (202 s) | not reached | not reached |
+| $\mathbb{S}^3$ RK4 | 574 | 731 (419 s) | not reached | not reached |
+| **$\mathbb{S}^3$ NCG** | 616 | **131** (81 s) | **179** (110 s) | **229** (141 s) |
 
 What the numbers say:
 
 * One NCG iteration costs about the same as an RK4 step (about 0.25 $\mu$s per site and iteration), but needs several times fewer iterations.
-  On this lattice the S2 NCG is about twice as fast as SIB and 4.6 times as fast as RK4 to a torque of 1e-9 in the strong field; in the S3 model
+  On this lattice the $\mathbb{S}^2$ NCG is about twice as fast as SIB and 4.6 times as fast as RK4 to a torque of 1e-9 in the strong field; in the $\mathbb{S}^3$ model
   2.5 and 5 times. In the weak field it is the only solver that reaches 1e-6 within 800 iterations, and it reaches 1e-3 about
   two (SIB) to five (RK4) times sooner.
 * `Relax` is a cheap iteration (117 ms) and, with its step tuned to the stable limit, as fast as NCG for the strong field; in the weak field,
   where the modes with a small stiffness decide, it does not reach 1e-3 in 800 iterations. Its step has to be found by hand,
   NCG needs no parameter.
-* The number of iterations hardly depends on the size of the lattice: at $24 \times 24 \times 24$ the S2 NCG needs 68 iterations
+* The number of iterations hardly depends on the size of the lattice: at $24 \times 24 \times 24$ the $\mathbb{S}^2$ NCG needs 68 iterations
   to 1e-9 in the strong field (70 at $128^3$), RK4 365 (372).
 * NCG keeps about 320 bytes per site in addition to the arrays of the other solvers (about 0.7 GB at $128^3$).
 * The ferromagnet has one minimum, so all solvers end in the same state (the last column of the program output, the energy per
@@ -75,13 +74,13 @@ the same machine as above (16 cores, 2 hardware threads each), the mean of 25 it
 
 | solver | 1 | 2 | 4 | 8 | 16 | 32 |
 |---|---|---|---|---|---|---|
-| S2 Relax | 261 | 186 | 132 | 128 | 108 | 129 |
-| S2 SIB | 511 | 384 | 257 | 225 | 183 | 227 |
-| S2 RK4 | 1102 | 772 | 518 | 468 | 356 | 469 |
-| S2 NCG | 1150 | 803 | 541 | 480 | 415 | 439 |
-| S3 SIB | 850 | 551 | 365 | 318 | 253 | 296 |
-| S3 RK4 | 1184 | 848 | 609 | 571 | 465 | 606 |
-| S3 NCG | 1392 | 930 | 649 | 622 | 485 | 491 |
+| $\mathbb{S}^2$ Relax | 261 | 186 | 132 | 128 | 108 | 129 |
+| $\mathbb{S}^2$ SIB | 511 | 384 | 257 | 225 | 183 | 227 |
+| $\mathbb{S}^2$ RK4 | 1102 | 772 | 518 | 468 | 356 | 469 |
+| $\mathbb{S}^2$ NCG | 1150 | 803 | 541 | 480 | 415 | 439 |
+| $\mathbb{S}^3$ SIB | 850 | 551 | 365 | 318 | 253 | 296 |
+| $\mathbb{S}^3$ RK4 | 1184 | 848 | 609 | 571 | 465 | 606 |
+| $\mathbb{S}^3$ NCG | 1392 | 930 | 649 | 622 | 485 | 491 |
 
 * The speed-up at 16 threads is a factor of 2.8 to 3.2: the solvers read and write a lot of memory per site, and
   above 4 threads the gain per thread is small.
@@ -103,15 +102,15 @@ from one random start. Iterations (time of the iterations alone) until the energ
 
 | solver | B = 0.5: 1e-4 | 1e-6 | 1e-8 | B = 0.05: 1e-4 | 1e-6 | 1e-8 |
 |---|---|---|---|---|---|---|
-| S2 Relax | 66 (0.5 s) | 96 (0.6 s) | 129 (0.9 s) | 489 (3.4 s) | 794 (5.5 s) | 1157 (8.0 s) |
-| S2 SIB | 54 (0.7 s) | 88 (1.1 s) | 124 (1.5 s) | 351 (4.2 s) | 644 (7.8 s) | 993 (12.0 s) |
-| S2 RK4 | 59 (1.4 s) | 97 (2.3 s) | 137 (3.3 s) | 388 (9.3 s) | 716 (17.2 s) | 1109 (26.7 s) |
-| **S2 NCG** | **28** (0.5 s) | **34** (0.5 s) | **40** (0.6 s) | **88** (1.3 s) | **108** (1.6 s) | **126** (1.8 s) |
-| S3 SIB | 53 (0.9 s) | 86 (1.5 s) | 121 (2.1 s) | 320 (5.6 s) | 603 (10.6 s) | 952 (16.7 s) |
-| S3 RK4 | 56 (1.6 s) | 93 (2.6 s) | 132 (3.7 s) | 352 (9.9 s) | 666 (18.7 s) | 1051 (29.5 s) |
-| **S3 NCG** | **19** (0.4 s) | **25** (0.5 s) | **30** (0.5 s) | **68** (1.2 s) | **86** (1.5 s) | **105** (1.8 s) |
+| $\mathbb{S}^2$ Relax | 66 (0.5 s) | 96 (0.6 s) | 129 (0.9 s) | 489 (3.4 s) | 794 (5.5 s) | 1157 (8.0 s) |
+| $\mathbb{S}^2$ SIB | 54 (0.7 s) | 88 (1.1 s) | 124 (1.5 s) | 351 (4.2 s) | 644 (7.8 s) | 993 (12.0 s) |
+| $\mathbb{S}^2$ RK4 | 59 (1.4 s) | 97 (2.3 s) | 137 (3.3 s) | 388 (9.3 s) | 716 (17.2 s) | 1109 (26.7 s) |
+| **$\mathbb{S}^2$ NCG** | **28** (0.5 s) | **34** (0.5 s) | **40** (0.6 s) | **88** (1.3 s) | **108** (1.6 s) | **126** (1.8 s) |
+| $\mathbb{S}^3$ SIB | 53 (0.9 s) | 86 (1.5 s) | 121 (2.1 s) | 320 (5.6 s) | 603 (10.6 s) | 952 (16.7 s) |
+| $\mathbb{S}^3$ RK4 | 56 (1.6 s) | 93 (2.6 s) | 132 (3.7 s) | 352 (9.9 s) | 666 (18.7 s) | 1051 (29.5 s) |
+| **$\mathbb{S}^3$ NCG** | **19** (0.4 s) | **25** (0.5 s) | **30** (0.5 s) | **68** (1.2 s) | **86** (1.5 s) | **105** (1.8 s) |
 
-An iteration takes 6.6 ms (Relax), 12 (S2 SIB), 24 (S2 RK4), 15 (S2 NCG) in the strong field. To 1e-8 the S2 NCG is 1.5 times faster than
+An iteration takes 6.6 ms (Relax), 12 ($\mathbb{S}^2$ SIB), 24 ($\mathbb{S}^2$ RK4), 15 ($\mathbb{S}^2$ NCG) in the strong field. To 1e-8 the $\mathbb{S}^2$ NCG is 1.5 times faster than
 `Relax` in time (3.2 times in iterations) in the strong field and 4.4 times faster (9 times in iterations) in the weak one.
 
 **A skyrmion tube in the conical phase**, $40 \times 40 \times 21$ sites, $J = 1$, $D = \tan (4\pi/21)$, field 0.5 of the saturation field,
@@ -120,10 +119,10 @@ periodic in all directions, start: a tube of radius 6 in the cone. The reference
 
 | solver | ms per iteration | 1e-4 | 1e-6 | 1e-8 |
 |---|---|---|---|---|
-| S2 Relax | 2.7 | 282 (0.76 s) | 788 (2.1 s) | not reached in 12000 |
-| S2 SIB | 4.1 | 87 (0.36 s) | 313 (1.3 s) | not reached |
-| S2 RK4 | 8.0 | 90 (0.69 s) | 335 (2.7 s) | not reached |
-| **S2 NCG** | 6.2 | **40** (0.25 s) | **57** (0.36 s) | **748** (4.7 s) |
+| $\mathbb{S}^2$ Relax | 2.7 | 282 (0.76 s) | 788 (2.1 s) | not reached in 12000 |
+| $\mathbb{S}^2$ SIB | 4.1 | 87 (0.36 s) | 313 (1.3 s) | not reached |
+| $\mathbb{S}^2$ RK4 | 8.0 | 90 (0.69 s) | 335 (2.7 s) | not reached |
+| **$\mathbb{S}^2$ NCG** | 6.2 | **40** (0.25 s) | **57** (0.36 s) | **748** (4.7 s) |
 
 * To 1e-6 the NCG is 6 times faster than `Relax` in time (14 times in iterations). Only NCG reaches 1e-8: the others stop 3.3–3.5e-8
   above the reference after 12000 iterations, the same offset for all of them, which looks like a property of the flat minimum (soft modes) and not of one method.
@@ -151,10 +150,10 @@ a margin: at $32^3$ `Relax` diverged at 0.001, SIB at 0.003 and RK4 at 0.006 (th
 
 | solver | step | ms per iteration | iterations (time) to the energy 0.1 / 1e-3 / 1e-5 above the reference | the energy above the reference after 5000 iterations |
 |---|---|---|---|---|
-| S2 Relax | 0.0004 | 10.4 | not reached in 20000 | 8.5 |
-| S2 SIB | 0.0015 | 21.6 | not reached in 20000 | 5.3 |
-| S2 RK4 | 0.003 | 42.4 | not reached in 20000 | 5.5 |
-| **S2 NCG** | | 20.9 | **239** (5.0 s) / **478** (10.0 s) / **678** (14.2 s) | 1e-5 reached after 678 |
+| $\mathbb{S}^2$ Relax | 0.0004 | 10.4 | not reached in 20000 | 8.5 |
+| $\mathbb{S}^2$ SIB | 0.0015 | 21.6 | not reached in 20000 | 5.3 |
+| $\mathbb{S}^2$ RK4 | 0.003 | 42.4 | not reached in 20000 | 5.5 |
+| **$\mathbb{S}^2$ NCG** | | 20.9 | **239** (5.0 s) / **478** (10.0 s) / **678** (14.2 s) | 1e-5 reached after 678 |
 
 (The 20000-iteration column comes from an earlier run of the same command; its torque at the end was 3e-3 for Relax, 1.7e-3 for SIB, 2e-3 for RK4.)
 The fixed-step solvers need a step of about 1/1000 of the nearest-neighbour exchange for stability, while the soft modes of the hopfion relax

@@ -21,7 +21,7 @@ it.
 `magnoom.cfg.example` (repo root) is a reference listing of the keys
 `readConfigFile()` understands (except `ImageRecording`, described below) —
 lattice vectors, cell counts, shell count, boundary conditions, the spin model
-and its S3 parameters, the run, the dynamics and the start state (below), a one-atom
+and its $\mathbb{S}^3$ parameters, the run, the dynamics and the start state (below), a one-atom
 simple-cubic basis, and the full set of per-atom anisotropy keys. The values of the
 run keys are the defaults; the lattice and the atom are a simple cubic example, not
 the compiled-in default (a four-atom cell of an EuSi-type crystal that is used when
@@ -56,20 +56,20 @@ BCc = 0
 **Spin torque.** `Torque = None` (the default), `ZhangLi` or `Slonczewski`
 selects the one torque of the electric current that acts; the parameters of
 the others are kept but have no effect. `ZhangLi` exists in RK2 and RK4 of the
-S2 model and in SIB and RK4 of the S3 model (S2 Heun and SIB refuse it; Relax
+$\mathbb{S}^2$ model and in SIB and RK4 of the $\mathbb{S}^3$ model ($\mathbb{S}^2$ Heun and SIB refuse it; Relax
 ignores every torque). It can also be chosen at run time with `Spin torque` in
 the Parameters&Controls bar (F3).
 
-**Spin model (S2 or S3).** `Model = S2` (the default) is the usual model of
+**Spin model ($\mathbb{S}^2$ or $\mathbb{S}^3$).** `Model = S2` (the default) is the usual model of
 unit vectors. `Model = S3` selects the regularized order parameter
-(n, nu_4) on the 3-sphere of Kuchkin et al., Commun. Phys. **9**, 147 (2026):
-the magnetization n may be shorter than one, with |n|^2 + nu_4^2 = 1, which
-lets a Bloch point exist without a singularity. The S3 model has the SIB, RK4 and NCG integrators; Heun, RK2 and
-Relax exist in the S2 model only, and there is no thermal noise in S3. The
+$(\mathbf{n}, \nu_4)$ on the 3-sphere of Kuchkin et al., Commun. Phys. **9**, 147 (2026):
+the magnetization $\mathbf{n}$ may be shorter than one, with $|\mathbf{n}|^2 + \nu_4^2 = 1$, which
+lets a Bloch point exist without a singularity. The $\mathbb{S}^3$ model has the SIB, RK4 and NCG integrators; Heun, RK2 and
+Relax exist in the $\mathbb{S}^2$ model only, and there is no thermal noise in $\mathbb{S}^3$. The
 model can also be switched at run time in the `Spin model` control of the
 Parameters&Controls bar (F3); the switch is made between two iterations. The
-other keys below take effect in the S3 model only and keep their values while
-the S2 model is active. All of them are optional:
+other keys below take effect in the $\mathbb{S}^3$ model only and keep their values while
+the $\mathbb{S}^2$ model is active. All of them are optional:
 
 ```
 Model = S3
@@ -109,8 +109,8 @@ SeedZ = 0
 `Shells - 1`; anything else is rejected with the usual
 `magnoom.cfg:<line>: ...` error, and the same check protects the model switch
 and the `GradShell` control. The states made by the initial-state buttons have
-nu_4 = 0, and an imported state gets nu_4 = +sqrt(1 - |n|^2) (the file holds n
-only); to get a Bloch-point core out of an S2 state either seed nu_4 or set
+$\nu_4 = 0$, and an imported state gets $\nu_4 = +\sqrt{1 - |\mathbf{n}|^2}$ (the file holds $\mathbf{n}$
+only); to get a Bloch-point core out of an $\mathbb{S}^2$ state either seed $\nu_4$ or set
 `Epsilon` to a nonzero value.
 
 ## The run: parameters, start state, stop criteria, batch mode

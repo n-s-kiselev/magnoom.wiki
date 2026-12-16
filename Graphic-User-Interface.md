@@ -33,9 +33,9 @@ Figure below illustrate the Magnoom window with main elements of interface:
       filters and any number of slices can be displayed together. Filters are
       hidden at startup. Grid-filter bounds restrict filter-derived selections
       only; they do not hide an explicitly enabled slice.
-    * In the S3 model `colour by` chooses what the colour shows: the direction
-      of n as usual, |n|, or nu_4 (blue at 0, white at 0.5, red at 1). The arrow
-      length is |n| in any case.
+    * In the $\mathbb{S}^3$ model `colour by` chooses what the colour shows: the direction
+      of $\mathbf{n}$ as usual, $|\mathbf{n}|$, or $\nu_4$ (blue at 0, white at 0.5, red at 1). The arrow
+      length is $|\mathbf{n}|$ in any case.
     * Use `Ctrl+1` through `Ctrl+3` to show or hide the three slices, and
       `Ctrl+4` through `Ctrl+6` to show or hide spin filters 1 through 3.
     * The `Selected slice` control in the `Slices` group, or `Tab`, chooses
@@ -43,49 +43,49 @@ Figure below illustrate the Magnoom window with main elements of interface:
       is marked by four magenta L-shaped corners and can be moved while hidden.
   4. Parameters&Controls menu (use F3-key to show/hide parameters menu)
 
-    * `Spin model` chooses between S2 (unit vectors) and S3 (the regularized
-      order parameter with a fourth component nu_4, see
+    * `Spin model` chooses between $\mathbb{S}^2$ (unit vectors) and $\mathbb{S}^3$ (the regularized
+      order parameter with a fourth component $\nu_4$, see
       [Configuration file](Configuration-File)). The switch is made between two
       iterations, also while the simulation runs, and a dialog reports what it
-      did: that an S2-only integration scheme was replaced by SIB, that
-      Bloch-point cores cannot appear while epsilon = 0 (use the Set nu_4
-      buttons), that the temperature is ignored in S3, or, when going back to
-      S2, the energy before and after and the number of cores that had to be
+      did: that an $\mathbb{S}^2$-only integration scheme was replaced by SIB, that
+      Bloch-point cores cannot appear while $\varepsilon = 0$ (use the `Set nu_4`
+      buttons), that the temperature is ignored in $\mathbb{S}^3$, or, when going back to
+      $\mathbb{S}^2$, the energy before and after and the number of cores that had to be
       given a direction. The way back is not reversible, because the length
-      of n is lost.
-    * The `S3 model` group is visible in the S3 model only and keeps its
-      values in the S2 model: `kappa` and `epsilon`. nu_4 is set in
-      the Initial_State menu, group `Set nu_4` (S3 model only):
+      of $\mathbf{n}$ is lost.
+    * The `S3 model` group is visible in the $\mathbb{S}^3$ model only and keeps its
+      values in the $\mathbb{S}^2$ model: `kappa` and `epsilon`. $\nu_4$ is set in
+      the Initial_State menu, group `Set nu_4` ($\mathbb{S}^3$ model only):
       `Set nu_4 (uniform)` uses `nu_4`; `Set nu_4 (localized)` uses `width`
       and the centre shift `shift x/y/z`, in the length unit of the cell
       vectors; `Set nu_4 (gradient)` uses `gradient c` and gives
-      nu_4 = c |grad n|^2 / max |grad n|^2, so the faster n changes the larger
-      nu_4 is (with c = 1 the site of the largest gradient, the core of a
-      hedgehog, gets n = 0).
+      $\nu_4 = c\, |\nabla \mathbf{n}|^2 / \max |\nabla \mathbf{n}|^2$, so the faster $\mathbf{n}$ changes the larger
+      $\nu_4$ is (with $c = 1$ the site of the largest gradient, the core of a
+      hedgehog, gets $\mathbf{n} = 0$).
     * `Spin torque` chooses the torque of the electric current: `None`,
       `Zhang-Li` or `Slonczewski`. Only the chosen one acts and only its
       parameters are shown. The `Zhang-Li torque` group holds `xi`, `u` and,
-      in the S3 model, the drift direction. The `Slonczewski torque` group
+      in the $\mathbb{S}^3$ model, the drift direction. The `Slonczewski torque` group
       holds `STT strength` and `Spin polarization`. `Zhang-Li` is refused
-      with a message in S2 Heun and SIB (it exists in RK (2) and RK (4) of S2
-      and in both S3 solvers); going back to S2 under `Zhang-Li` replaces SIB
-      by RK (4). The `S3 model` group (S3 only) holds `kappa`, `epsilon` and
+      with a message in $\mathbb{S}^2$ Heun and SIB (it exists in RK (2) and RK (4) of $\mathbb{S}^2$
+      and in both $\mathbb{S}^3$ solvers); going back to $\mathbb{S}^2$ under `Zhang-Li` replaces SIB
+      by RK (4). The `S3 model` group ($\mathbb{S}^3$ only) holds `kappa`, `epsilon` and
       `GradShell`; changing `GradShell` pauses the simulation while the gradient
       stencil is rebuilt.
-    * `Solver`: the S3 model has SIB, RK4 and NCG; the other schemes are
+    * `Solver`: the $\mathbb{S}^3$ model has SIB, RK4 and NCG; the other schemes are
       refused with a message.
       `Relax` is a plain steepest descent without precession and noise: the
       `Time step` is the length of the descent step (the `Damping` is not used),
       and the step must be small enough, or the highest modes oscillate instead
-      of relaxing: for a ferromagnet with six neighbours and `J = 1` the step
+      of relaxing: for a ferromagnet with six neighbours and $J = 1$ the step
       0.03 converged, 0.04 stayed in a small oscillation and 0.05 did not settle
       (the limit scales inversely with the strongest coupling per spin).
-      `NCG` is a nonlinear conjugate-gradient minimizer (Polak&ndash;Ribi&egrave;re+ with
-      a near-exact line search) for both the S2 and the S3 model. One iteration
+      `NCG` is a nonlinear conjugate-gradient minimizer (Polak–Ribière+ with
+      a near-exact line search) for both the $\mathbb{S}^2$ and the $\mathbb{S}^3$ model. One iteration
       is one gradient and one line search, so it usually needs far fewer
       iterations than `Relax`, and it needs no time step (`Time step` and
       `Damping` are not used). Like `Relax` it minimizes the energy only: the
-      spin torques, the temperature and the epsilon term are ignored, and
+      spin torques, the temperature and the $\varepsilon$ term are ignored, and
       pinned spins stay. It does not stop by itself: it keeps running until
       `Max. Iteration` or a manual stop, and the `Torque` field shows how far
       from a stationary state it is. Its buffers (about 320 bytes per site) are
@@ -98,8 +98,8 @@ Figure below illustrate the Magnoom window with main elements of interface:
       value (0 switches the second one off). A line in the terminal says which one stopped the run. The same
       two limits are the keys `MaxIteration` and `StopTorque` of the configuration file, where `Mode = Silent` also
       runs without a window ([Configuration file](Configuration-File)).
-    * Changing a boundary condition in the S3 model pauses the simulation and
-      rebuilds the Zhang&ndash;Li gradient stencil; in the S2 model it only
+    * Changing a boundary condition in the $\mathbb{S}^3$ model pauses the simulation and
+      rebuilds the Zhang–Li gradient stencil; in the $\mathbb{S}^2$ model it only
       sets the flag.
   5. Initial state menu (use F4-key to show/hide initial state menu). Its `Save slice`
      option exports the selected `Export plane` and its current layer for CSV
