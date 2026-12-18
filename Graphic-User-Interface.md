@@ -67,11 +67,13 @@ Figure below illustrate the Magnoom window with main elements of interface:
       parameters are shown. The `Zhang-Li torque` group holds `xi`, `u` and,
       in the $\mathbb{S}^3$ model, the drift direction. The `Slonczewski torque` group
       holds `STT strength` and `Spin polarization`. `Zhang-Li` is refused
-      with a message in $\mathbb{S}^2$ Heun and SIB (it exists in RK (2) and RK (4) of $\mathbb{S}^2$
-      and in both $\mathbb{S}^3$ solvers); going back to $\mathbb{S}^2$ under `Zhang-Li` replaces SIB
-      by RK (4). The `S3 model` group ($\mathbb{S}^3$ only) holds `kappa`, `epsilon` and
+      with a message in $\mathbb{S}^2$ Heun (it exists in RK (2), RK (4) and SIB of $\mathbb{S}^2$
+      and in both $\mathbb{S}^3$ solvers); going back to $\mathbb{S}^2$ under `Zhang-Li` replaces Heun
+      by RK (4). In $\mathbb{S}^2$ the drift direction and `GradShell` (used by SIB) are set in the
+      configuration file only. The `S3 model` group ($\mathbb{S}^3$ only) holds `kappa`, `epsilon` and
       `GradShell`; changing `GradShell` pauses the simulation while the gradient
-      stencil is rebuilt.
+      stencil (the set of neighbours of each site used for the least-squares derivative of the
+      Zhang–Li torque, see the Configuration File page) is rebuilt.
     * `Solver`: the $\mathbb{S}^3$ model has SIB, RK4 and NCG; the other schemes are
       refused with a message.
       `Relax` is a plain steepest descent without precession and noise: the

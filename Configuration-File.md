@@ -55,9 +55,11 @@ BCc = 0
 
 **Spin torque.** `Torque = None` (the default), `ZhangLi` or `Slonczewski`
 selects the one torque of the electric current that acts; the parameters of
-the others are kept but have no effect. `ZhangLi` exists in RK2 and RK4 of the
-$\mathbb{S}^2$ model and in SIB and RK4 of the $\mathbb{S}^3$ model ($\mathbb{S}^2$ Heun and SIB refuse it; Relax
-ignores every torque). It can also be chosen at run time with `Spin torque` in
+the others are kept but have no effect. `ZhangLi` exists in RK2, RK4 and SIB of the
+$\mathbb{S}^2$ model and in SIB and RK4 of the $\mathbb{S}^3$ model ($\mathbb{S}^2$ Heun refuses it; Relax
+and NCG ignore every torque). $\mathbb{S}^2$ SIB and both $\mathbb{S}^3$ solvers take the drift direction
+`CurrDirX`–`CurrDirZ` and the gradient stencil described below; $\mathbb{S}^2$ RK2 and RK4 keep their
+difference along the vector $\mathbf{a}$ and ignore both. It can also be chosen at run time with `Spin torque` in
 the Parameters&Controls bar (F3).
 
 **Spin model ($\mathbb{S}^2$ or $\mathbb{S}^3$).** `Model = S2` (the default) is the usual model of
@@ -105,6 +107,16 @@ SeedY = 0
 SeedZ = 0
 ```
 
+**Gradient stencil.** The Zhang–Li torque needs the derivative of the spin field along the drift
+direction, $(\mathbf{u}\cdot\nabla)\mathbf{n}$. On a lattice with an arbitrary basis and arbitrary
+direction a plain finite difference does not exist, so the derivative is a least-squares fit over a
+fixed set of neighbours of every site. That set of neighbour pairs, with the pseudo-inverse of the
+geometric matrix of every site, is called the *stencil*. `GradShell` sets how far it reaches: `0` takes
+the nearest shell, `k` takes shells `0..k`. The stencil also depends on the boundary conditions,
+because a site at an open boundary has fewer neighbours, so it is rebuilt when `GradShell` or the
+boundary conditions change (the simulation pauses meanwhile). The $\mathbb{S}^3$ model builds it at start;
+in $\mathbb{S}^2$ it is built the first time SIB runs with the Zhang–Li torque.
+
 `Model` accepts only `S2` or `S3`. `GradShell` must lie between `0` and
 `Shells - 1`; anything else is rejected with the usual
 `magnoom.cfg:<line>: ...` error, and the same check protects the model switch
@@ -136,7 +148,7 @@ BextDCPhi = 0
 # Dynamics: Solver is Heun, SIB, RK2, RK4, Relax or NCG (names without spaces, case does not matter);
 # time step (the step of the descent in Relax; unused by NCG), damping (unused by Relax and NCG),
 # temperature, precession (0 or 1). A solver that the model or the torque cannot use
-# (Relax in S3, Zhang-Li in Heun or SIB) is replaced at start, with a message, by SIB or RK4.
+# (Relax in S3, Zhang-Li in Heun) is replaced at start, with a message, by SIB or RK4.
 Solver = Relax
 TimeStep = 0.01
 Damping = 0.01
