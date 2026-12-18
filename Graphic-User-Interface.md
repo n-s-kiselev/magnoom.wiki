@@ -74,7 +74,7 @@ Figure below illustrate the Magnoom window with main elements of interface:
       `GradShell`; changing `GradShell` pauses the simulation while the gradient
       stencil (the set of neighbours of each site used for the least-squares derivative of the
       Zhang–Li torque, see the Configuration File page) is rebuilt.
-    * `Solver`: the $\mathbb{S}^3$ model has SIB, RK4 and NCG; the other schemes are
+    * `Solver`: the $\mathbb{S}^3$ model has SIB, RK2, RK4 and NCG; the other schemes are
       refused with a message.
       `Relax` is a plain steepest descent without precession and noise: the
       `Time step` is the length of the descent step (the `Damping` is not used),

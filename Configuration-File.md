@@ -56,7 +56,7 @@ BCc = 0
 **Spin torque.** `Torque = None` (the default), `ZhangLi` or `Slonczewski`
 selects the one torque of the electric current that acts; the parameters of
 the others are kept but have no effect. `ZhangLi` exists in RK2, RK4 and SIB of the
-$\mathbb{S}^2$ model and in SIB and RK4 of the $\mathbb{S}^3$ model ($\mathbb{S}^2$ Heun refuses it; Relax
+$\mathbb{S}^2$ model and in SIB, RK2 and RK4 of the $\mathbb{S}^3$ model ($\mathbb{S}^2$ Heun refuses it; Relax
 and NCG ignore every torque). $\mathbb{S}^2$ SIB and both $\mathbb{S}^3$ solvers take the drift direction
 `CurrDirX`–`CurrDirZ` and the gradient stencil described below; $\mathbb{S}^2$ RK2 and RK4 keep their
 difference along the vector $\mathbf{a}$ and ignore both. It can also be chosen at run time with `Spin torque` in
@@ -66,7 +66,7 @@ the Parameters&Controls bar (F3).
 unit vectors. `Model = S3` selects the regularized order parameter
 $(\mathbf{n}, \nu_4)$ on the 3-sphere of Kuchkin et al., Commun. Phys. **9**, 147 (2026):
 the magnetization $\mathbf{n}$ may be shorter than one, with $|\mathbf{n}|^2 + \nu_4^2 = 1$, which
-lets a Bloch point exist without a singularity. The $\mathbb{S}^3$ model has the SIB, RK4 and NCG integrators; Heun, RK2 and
+lets a Bloch point exist without a singularity. The $\mathbb{S}^3$ model has the SIB, RK2, RK4 and NCG integrators; Heun and
 Relax exist in the $\mathbb{S}^2$ model only, and there is no thermal noise in $\mathbb{S}^3$. The
 model can also be switched at run time in the `Spin model` control of the
 Parameters&Controls bar (F3); the switch is made between two iterations. The
