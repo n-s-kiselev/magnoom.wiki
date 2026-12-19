@@ -64,14 +64,13 @@ Figure below illustrate the Magnoom window with main elements of interface:
       hedgehog, gets $\mathbf{n} = 0$).
     * `Spin torque` chooses the torque of the electric current: `None`,
       `Zhang-Li` or `Slonczewski`. Only the chosen one acts and only its
-      parameters are shown. The `Zhang-Li torque` group holds `xi`, `u` and,
-      in the $\mathbb{S}^3$ model, the drift direction. The `Slonczewski torque` group
+      parameters are shown. The `Zhang-Li torque` group holds `xi`, `u` and
+      the drift direction. The `Slonczewski torque` group
       holds `STT strength` and `Spin polarization`. `Zhang-Li` is refused
       with a message in $\mathbb{S}^2$ Heun (it exists in RK (2), RK (4) and SIB of $\mathbb{S}^2$
       and in both $\mathbb{S}^3$ solvers); going back to $\mathbb{S}^2$ under `Zhang-Li` replaces Heun
-      by RK (4). In $\mathbb{S}^2$ the drift direction and `GradShell` (used by SIB) are set in the
-      configuration file only. The `S3 model` group ($\mathbb{S}^3$ only) holds `kappa`, `epsilon` and
-      `GradShell`; changing `GradShell` pauses the simulation while the gradient
+      by RK (4). The `S3 model` group ($\mathbb{S}^3$ only) holds `kappa` and `epsilon`.
+      `GradShell` is shown in $\mathbb{S}^3$ and in $\mathbb{S}^2$ under `Zhang-Li`; changing it pauses the simulation while the gradient
       stencil (the set of neighbours of each site used for the least-squares derivative of the
       Zhang–Li torque, see the Configuration File page) is rebuilt.
     * `Solver`: the $\mathbb{S}^3$ model has SIB, RK2, RK4 and NCG; the other schemes are
@@ -100,9 +99,9 @@ Figure below illustrate the Magnoom window with main elements of interface:
       value (0 switches the second one off). A line in the terminal says which one stopped the run. The same
       two limits are the keys `MaxIteration` and `StopTorque` of the configuration file, where `Mode = Silent` also
       runs without a window ([Configuration file](Configuration-File)).
-    * Changing a boundary condition in the $\mathbb{S}^3$ model pauses the simulation and
-      rebuilds the Zhang–Li gradient stencil; in the $\mathbb{S}^2$ model it only
-      sets the flag.
+    * Changing a boundary condition pauses the simulation and
+      rebuilds the Zhang–Li gradient stencil when there is one (always in $\mathbb{S}^3$, in
+      $\mathbb{S}^2$ once a Zhang–Li run has built it); otherwise it only sets the flag.
   5. Initial state menu (use F4-key to show/hide initial state menu). Its `Save slice`
      option exports the selected `Export plane` and its current layer for CSV
      and PNG output. This export selection is independent of visible slices

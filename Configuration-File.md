@@ -57,9 +57,8 @@ BCc = 0
 selects the one torque of the electric current that acts; the parameters of
 the others are kept but have no effect. `ZhangLi` exists in RK2, RK4 and SIB of the
 $\mathbb{S}^2$ model and in SIB, RK2 and RK4 of the $\mathbb{S}^3$ model ($\mathbb{S}^2$ Heun refuses it; Relax
-and NCG ignore every torque). $\mathbb{S}^2$ SIB and both $\mathbb{S}^3$ solvers take the drift direction
-`CurrDirX`–`CurrDirZ` and the gradient stencil described below; $\mathbb{S}^2$ RK2 and RK4 keep their
-difference along the vector $\mathbf{a}$ and ignore both. It can also be chosen at run time with `Spin torque` in
+and NCG ignore every torque). Every scheme that has it takes the drift direction
+`CurrDirX`–`CurrDirZ` and the gradient stencil described below, in both models. It can also be chosen at run time with `Spin torque` in
 the Parameters&Controls bar (F3).
 
 **Spin model ($\mathbb{S}^2$ or $\mathbb{S}^3$).** `Model = S2` (the default) is the usual model of
@@ -115,7 +114,9 @@ geometric matrix of every site, is called the *stencil*. `GradShell` sets how fa
 the nearest shell, `k` takes shells `0..k`. The stencil also depends on the boundary conditions,
 because a site at an open boundary has fewer neighbours, so it is rebuilt when `GradShell` or the
 boundary conditions change (the simulation pauses meanwhile). The $\mathbb{S}^3$ model builds it at start;
-in $\mathbb{S}^2$ it is built the first time SIB runs with the Zhang–Li torque.
+in $\mathbb{S}^2$ it is built the first time a scheme runs with the Zhang–Li torque. The drift
+velocity $u$ is in the length unit of the lattice vectors per time unit, so a lattice with vectors of
+length 2 and the drift $2u$ behave like vectors of length 1 and $u$.
 
 `Model` accepts only `S2` or `S3`. `GradShell` must lie between `0` and
 `Shells - 1`; anything else is rejected with the usual
