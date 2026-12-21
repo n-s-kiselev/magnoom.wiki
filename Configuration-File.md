@@ -23,9 +23,9 @@ it.
 lattice vectors, cell counts, shell count, boundary conditions, the spin model
 and its $\mathbb{S}^3$ parameters, the run, the dynamics and the start state (below), a one-atom
 simple-cubic basis, and the full set of per-atom anisotropy keys. The values of the
-run keys are the defaults; the lattice and the atom are a simple cubic example, not
-the compiled-in default (a four-atom cell of an EuSi-type crystal that is used when
-the file has no lattice or atom keys). Copy it to `magnoom.cfg` and edit the
+keys are the defaults (a simple cubic lattice of $64^3$ sites with one atom, four
+shells, $J_0 = 1$, $J_1 = -0.163934$, $J_2 = 0$, $J_3 = -0.0819672$, no field, no
+other interactions, the NCG minimizer). Copy it to `magnoom.cfg` and edit the
 values you actually want to change; any key you omit keeps its default.
 
 ```
@@ -50,7 +50,7 @@ Shells = 4
 # Boundary conditions (optional; defaults shown)
 BCa = 1
 BCb = 1
-BCc = 0
+BCc = 1
 ```
 
 **Spin torque.** `Torque = None` (the default), `ZhangLi` or `Slonczewski`
@@ -142,7 +142,7 @@ Bq0 = 0
 D0 = 0.1963495
 
 # Static external field: magnitude and direction (polar angle theta, azimuth phi; degrees)
-BextDC = 0.0135
+BextDC = 0
 BextDCTheta = 0
 BextDCPhi = 0
 
@@ -237,8 +237,7 @@ saves that memory and leaves the controls out. Only `0` and `1` are accepted.
 `magnoom_ctx_set_block()`'s target) is configured with `Atom<N>x`/`Atom<N>y`/
 `Atom<N>z` keys, `N` starting at `0` and counting up with no gaps — the number
 of atoms is inferred from how many are given, up to `MAX_ATOMS_PER_BLOCK = 5`.
-If no `AtomNx/y/z` keys are present, the compiled-in basis is kept (four atoms of an
-EuSi-type cell); the one-atom simple-cubic basis `{0.5, 0.5, 0.5}` has to be given. Positions are given in the same Cartesian units
+If no `AtomNx/y/z` keys are present, the compiled-in basis is kept (the one-atom simple-cubic basis `{0.5, 0.5, 0.5}`). Positions are given in the same Cartesian units
 as the lattice vectors above, and must map to a fractional position inside
 the half-open unit cell `[0, 1)` once expressed in that lattice basis. For
 example, a two-atom basis:

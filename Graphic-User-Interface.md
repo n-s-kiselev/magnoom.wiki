@@ -28,10 +28,10 @@ Figure below illustrate the Magnoom window with main elements of interface:
 
     * The `Slices` group controls the a-normal, b-normal, and c-normal
       slices independently. Each slice has a show/hide control and a one-based
-      layer control. The c-normal slice is shown at startup.
+      layer control. The a-normal slice is shown at startup.
     * The `Filters` group controls spin filters 1, 2, and 3 independently, so
       filters and any number of slices can be displayed together. Filters are
-      hidden at startup. Grid-filter bounds restrict filter-derived selections
+      hidden at startup except spin filter 1 (polar angle 70° to 90°, azimuth 0° to 360°). Grid-filter bounds restrict filter-derived selections
       only; they do not hide an explicitly enabled slice.
     * In the $\mathbb{S}^3$ model `colour by` chooses what the colour shows: the direction
       of $\mathbf{n}$ as usual, $|\mathbf{n}|$, or $\nu_4$ (blue at 0, white at 0.5, red at 1). The arrow
